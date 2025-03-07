@@ -28,7 +28,7 @@ Manter um padrão consistente para a criação de branches.
 
 ### Diretrizes
 - **Branches de Feature**:
-  - Comece com `feat-scrum-21-task-{numero-da-task}` (ex: `feat-scrum-21-task123-criar-login`).
+  - Comece com `feat-{numero-da-task}-task-{nome}` (ex: `feat-{numero-da-task}-criar-login`).
 - **Branches de Hotfix**:
   - Comece com `hotfix-` seguido de `main`, `dev` ou `feat-task{numero-da-task}` (ex: `hotfix-dev-ajustar-estilo`).
 - Use letras minúsculas e traços (`-`) para espaços.
