@@ -55,26 +55,6 @@ Garantir a qualidade do código através de revisões colaborativas e feedback c
 
 ---
 
-## Versionamento
-### Objetivo
-Gerenciar mudanças no código de forma organizada e controlada, seguindo o padrão **GitFlow**.
-
-### Exemplo
-- **Branches**:
-  - `feature-login` para novas funcionalidades.
-  - `hotfix-login-bug` para correções críticas.
-
-### Diretrizes
-- **Branches Permanentes**:
-  - `main`: Branch principal, pronta para produção.
-  - `dev`: Branch de desenvolvimento, usada para integração de features.
-- **Branches Temporárias**:
-  - `hotfix`: Para correções de bugs críticos.
-  - `feature`: Para desenvolvimento de novas funcionalidades.
-- Use tags para marcar versões no `main` (ex: `v1.0.0`).
-
----
-
 ## Definition of Done (DoD)
 ### Objetivo
 Definir os critérios que devem ser atendidos para considerar uma tarefa concluída.
@@ -101,17 +81,3 @@ Definir os critérios que devem ser atendidos para considerar uma tarefa pronta 
 - ✅ Priorizada no backlog.
 - ✅ Possui requisitos técnicos documentados.
 
----
-
-# Instalação
-Para instalar o projeto, execute:
-bash
-pip install -r requirements.txt
-```
-
-### Diretrizes
-- Mantenha READMEs e guias de contribuição atualizados.
-- Documente APIs, funções complexas e decisões de design.
-- Use commits do tipo docs para atualizações na documentação.
-
----
