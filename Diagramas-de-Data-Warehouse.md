@@ -4,7 +4,7 @@
 Documentar a estrutura dos bancos de dados utilizados no projeto, focando exclusivamente nas tabelas fato e dimensionais do Data Warehouse (DW). Desta forma auxiliando o entendimento dos fatos criados.
 
 <details>
-  <summary> <h2> Fato de progresso de user stories </h2> </summary>
+  <summary> <h3> Fato de progresso de user stories </h3> </summary>
 
   Modelo DER
 ---
@@ -17,9 +17,8 @@ Documentar a estrutura dos bancos de dados utilizados no projeto, focando exclus
   - **Dim_projeto**: contém os projetos relacionados às user stories.
   - **Dim_status**: registra os diferentes status das user stories.
 
-  Tabela Fato
----
-  - **Fato_Progresso_user_stories**: inclui métricas relacionadas ao progresso das user stories, como:
+ <h3>  Tabela Fato</h3>
+    - <strong>Fato_Progresso_user_stories</strong>: inclui métricas relacionadas ao progresso das user stories, como:
     - `quantidade_user_stories`
 
   Relacionamentos
