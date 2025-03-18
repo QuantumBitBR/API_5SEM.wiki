@@ -7,12 +7,13 @@ Garantir que as mensagens de commit sejam claras, descritivas e sigam um formato
 
 ### Exemplo
 ```bash
-feat(login): adiciona autenticação com Google
+SCRUM-123-feat(login): adds authentication with Google
 ```
 
 ### Diretrizes
 - Use sempre letras minúsculas.
-- Siga o padrão `{tipo}: {mensagem}`.
+- Siga o padrão `{numero da task}-{tipo}: {mensagem}`.
+- Escrever a mensagem do commit em inglês
 - Tipos de commit aceitáveis:
   - `feat`: Nova funcionalidade.
   - `fix`: Correção de bugs.
