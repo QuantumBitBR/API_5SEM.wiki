@@ -1,5 +1,3 @@
-# Diagramas de Banco de Dados
-
 ## Objetivo
 Documentar a estrutura dos bancos de dados utilizados no projeto, focando exclusivamente nas tabelas fato e dimensionais do Data Warehouse (DW). Desta forma auxiliando o entendimento dos fatos criados. Versionamento e compatibilidade serão listados.
 
