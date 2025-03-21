@@ -40,3 +40,9 @@ Um **Data Warehouse** (DW) é um sistema de armazenamento de dados projetado par
 - **Análises avançadas**: Possibilita o cruzamento de informações e geração de insights.
 - **Performance otimizada**: Estrutura modelada para consultas rápidas.
 - **Tomada de decisão informada**: Base sólida para análises estratégicas.
+
+
+## Padrões de desenvolvimento
+- **Versionamento**: Todo e qualquer tipo de alteração no DataWarehouse deve ser versionado e definir as compatibilidades do front-end, back-end e ETL, criando tags para cada versão.
+- **Desenvolvimento**: O planejamento deve ser feito antes de iniciar a Sprint, contudo, caso haja necessidade de alteração durante o processo, a comunicação deve ser clara na equipe e haver o versionamento.
+- **Visualização**: A visualização deve ser feita através de scripts SQL e Diagramas de Modelos de Dados. 
