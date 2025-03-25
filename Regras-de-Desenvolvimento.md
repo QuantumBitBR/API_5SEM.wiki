@@ -23,6 +23,7 @@ SCRUM-123-feat(login): adds authentication with Google
   - `docs`: Atualizações na documentação.
   - `ci`: Alterações em configurações de CI.
   - `misc`: Outros tipos de alterações.
+  - `style`: Alterações referente ao estilo.
 
 ### Nomenclatura de Branches
 Manter um padrão consistente para a criação de branches.
