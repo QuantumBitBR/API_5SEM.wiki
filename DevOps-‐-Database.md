@@ -8,17 +8,9 @@ Documentar a estrutura dos bancos de dados utilizados no projeto, focando exclus
 - **Ferramentas**: Sprint 1 (manual)
 
 ### Versão V1.0
-Data do deploy: 20/03/2025
+Data do deploy: 30/03/2025
 * <a href="https://github.com/QuantumBitBR/API_5SEM/blob/main/docs/data_warehouse/diagramas/V1.0.png">Diagrama Estrela</a>
 * <a href="https://github.com/QuantumBitBR/API_5SEM/blob/main/docs/data_warehouse/scripts/V1.0.sql">Script SQL</a>
 * <a href="https://github.com/QuantumBitBR/API_5SEM_FRONT/releases/tag/V1.0">Front-end</a>
 * <a href="https://github.com/QuantumBitBR/API_5SEM_BACK/releases/tag/V1.0">Back-end</a>
 * <a href="https://github.com/QuantumBitBR/API_5SEM_ETL/releases/tag/V1.0">ETL</a>
-
-### Versão V1.1
-Data do deploy: (Ainda não aplicado - Versão Beta)
-* <a href="https://github.com/QuantumBitBR/API_5SEM/blob/main/docs/data_warehouse/diagramas/V1.1.png">Diagrama Estrela</a>
-* <a href="https://github.com/QuantumBitBR/API_5SEM/blob/main/docs/data_warehouse/scripts/V1.1.sql">Script SQL</a>
-* <a href="">Front-end</a>
-* <a href="">Back-end</a>
-* <a href="">ETL</a>
