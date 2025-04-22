@@ -1,1 +1,0 @@
-Bem-vindo à Wiki do Stratify
