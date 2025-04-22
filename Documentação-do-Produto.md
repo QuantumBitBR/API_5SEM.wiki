@@ -1,4 +1,4 @@
-# Documentação do Produto - Dashboard de Indicadores de Projetos - Strategy
+# Produto: Dashboard de Indicadores de Projetos
 
 ## 1. Visão Geral do Produto
 **Nome do Produto:** Strategy  
@@ -149,13 +149,22 @@ id_projeto | Projeto associado | Não | FK -> DIM_PROJETO(id) |  
 
 
 ## 7. Interface do Usuário
+A interface do usuário foi projetada com foco em usabilidade, clareza visual e responsividade, visando atender às necessidades dos diferentes perfis de usuários (Operador, Gestor e Administrador). O objetivo principal é facilitar a navegação, a interpretação dos indicadores e o acesso às funcionalidades de forma intuitiva, mesmo para usuários com pouca familiaridade com ferramentas de BI ou gestão visual.
+A estrutura das telas prioriza a organização das informações, utilizando elementos gráficos como cartões, gráficos interativos e filtros dinâmicos para promover uma experiência de uso eficiente e agradável. A interface se adapta automaticamente a diferentes dispositivos, como computadores, tablets e smartphones, garantindo acessibilidade em qualquer contexto.
+Nesta seção, são apresentados os principais componentes visuais da aplicação, incluindo telas de login, dashboard, filtros de indicadores e visualização por perfil de usuário.
+
+### Paleta de Cores
+A identidade visual do sistema foi construída com base em uma paleta harmônica, que transmite seriedade, clareza e modernidade:
+
+     - Roxo principal: #5739B4 – utilizado em elementos de destaque, botões e gráficos;
+     - Azul escuro: #0C1947 – aplicado como cor de fundo e em áreas de navegação, conferindo profundidade e contraste;
+     - Lilás claro: #C6B7F4 – utilizado para realces, textos secundários e planos de fundo de seções informativas.
+
+Essa combinação visa oferecer uma experiência visual agradável, com contraste adequado para leitura e uso prolongado, tanto em ambientes desktop quanto mobile.
+
 ```
-ADICIONAR PRINTS DAS TELAS
+INSERIR OS PRINTS DAS TELAS
 ```
-- Tela de login
-- Dashboard principal com gráficos interativos
-- Filtros de data, status, colaborador, etiqueta
-- Layout adaptável para desktop e mobile
 
 ## 8. Testes Realizados
 ```
@@ -166,21 +175,45 @@ ADICIONAR PRINCIPAIS TESTES - DEVOPS JULIO
 - Testes de responsividade em diferentes dispositivos
 
 ## 09. Planejamento e Execução
-```
-ADICIONAR CONSIDERAÇÕES RELACIONADOS AO SCRUM
-```
-- Metodologia Scrum
-- Entregas divididas por Sprints com reuniões de planejamento e retrospectiva
-- Principais entregas da Sprint 1: US01 a US04 (indicadores principais)
+O projeto foi desenvolvido com base na metodologia Scrum, um framework ágil amplamente utilizado para o gerenciamento de projetos de software. Essa abordagem proporcionou maior organização, visibilidade e flexibilidade durante a execução das tarefas, permitindo ajustes contínuos conforme as necessidades do cliente.
+
+### Organização por Sprints
+O ciclo de desenvolvimento foi dividido em três sprints, com duração definida previamente. Cada sprint foi composta pelas seguintes etapas:
+- **Sprint Planning (Planejamento da Sprint)**: definição das tarefas que seriam priorizadas, com base no backlog e no valor entregue ao usuário final.
+- **Daily Meetings (Reuniões Diárias)**: encontros rápidos para acompanhar o progresso, identificar impedimentos e alinhar o time.
+- **Sprint Review (Revisão)**: apresentação das funcionalidades concluídas ao final de cada sprint para o cliente.
+- **Sprint Retrospective (Retrospectiva)**: análise do que funcionou bem, o que poderia ser melhorado e definição de ações de melhoria contínua.
+
+### Entregas por Sprint
+- Sprint 1: foco nas funcionalidades básicas de visualização de indicadores, estabelecendo a base do dashboard e a integração inicial com a base de dados.
+- Sprint 2: implementação de filtros, controle de acesso por perfis, aprimoramento do layout e melhorias na experiência do usuário.
+- Sprint 3: A desenvolver
+
+Essa organização permitiu entregas contínuas de valor, com feedbacks recorrentes do cliente e adaptações ágeis conforme surgiram novas demandas ou ajustes no escopo.
 
 ## 10. Manual do Usuário
-```
-ADICIONAR LINKS - JHONY
-```
-1. Acesse o sistema via navegador web
-2. Faça login com suas credenciais
-3. Navegue pelo dashboard e aplique os filtros desejados
-4. Exporte relatórios se necessário
+Esta seção tem como objetivo orientar o usuário no acesso e utilização da plataforma, desde o login até a navegação pelos indicadores e exportação de relatórios.
+
+### 1.1 Acesso ao Sistema
+- Acesse o sistema por meio de um navegador web compatível (Google Chrome, Mozilla Firefox, etc.).
+- Digite suas credenciais de login (e-mail e senha) fornecidas pelo administrador do sistema.
+- Clique em “Entrar”.
+
+### 1.2 Navegação pelo Dashboard
+- Após o login, você será direcionado ao dashboard principal.
+- Utilize os filtros disponíveis (por período, etiqueta, status, colaborador) para personalizar a visualização dos indicadores.
+- Os gráficos são interativos e exibem os principais dados relacionados ao fluxo de trabalho dos projetos.
+
+Caso necessário, clique no botão de exportação para gerar relatórios em formato PDF ou CSV.
+
+### 1.3 Execução dos Projetos
+Para executar cada módulo do sistema individualmente, acesse os repositórios a seguir:
+
+Módulo | Descrição | Link para o Repositório
+-- | -- | --
+ETL | Pipeline de extração e carga de dados, responsável pela comunicação com a API do Taiga. | <a href="https://github.com/QuantumBitBR/API_5SEM_ETL.git">GitHub - ETL</a>
+Back-end | API RESTful desenvolvida em Spring Boot, responsável pelas regras de negócio e integrações. | <a href="https://github.com/QuantumBitBR/API_5SEM_BACK.git">GitHub - Back-end</a>
+Front-end | Aplicação web desenvolvida com Vue.js, responsável pela interface do usuário. |<a href="https://github.com/QuantumBitBR/API_5SEM_FRONT.git">GitHub - Front-end</a> 
 
 ## 11. Considerações Finais
 O desenvolvimento deste projeto resultou em uma base sólida para o acompanhamento de indicadores de desempenho em ambientes ágeis. A plataforma permite transformar dados brutos, oriundos do Taiga, em informações visuais e analíticas que apoiam a tomada de decisão e promovem uma gestão mais eficiente dos projetos.
@@ -188,4 +221,7 @@ O desenvolvimento deste projeto resultou em uma base sólida para o acompanhamen
 Além de contemplar funcionalidades essenciais, como controle de acesso por níveis, visualização de métricas por status, tempo e colaboradores, a solução foi construída com uma arquitetura flexível e escalável, preparada para futuras evoluções. A separação entre frontend, backend e banco de dados facilita a manutenção e testes.
 
 A aplicação web desenvolvida também se destaca por sua interface responsiva, acessível por diferentes dispositivos, e por oferecer uma experiência de uso clara e objetiva, tanto para operadores quanto para gestores e administradores.
+
+
+
 
