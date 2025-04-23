@@ -167,12 +167,20 @@ INSERIR OS PRINTS DAS TELAS
 ```
 
 ## 8. Testes Realizados
-```
-ADICIONAR PRINCIPAIS TESTES - DEVOPS JULIO
-```
-- Testes manuais nas funcionalidades principais
-- Validação dos cálculos dos indicadores
-- Testes de responsividade em diferentes dispositivos
+Durante o desenvolvimento do sistema, foram realizados diferentes tipos de testes com o objetivo de garantir a qualidade, estabilidade e desempenho das funcionalidades entregues. Abaixo estão descritas as principais abordagens adotadas:
+
+- **Testes Funcionais (Front-end)**
+Foram realizados testes manuais nas principais funcionalidades da interface, como login, navegação pelo dashboard, aplicação de filtros, visualização dos gráficos e exportação de relatórios.
+Os testes garantiram que os elementos da interface respondessem corretamente às ações do usuário e que os dados exibidos refletissem com precisão as informações armazenadas no banco.
+Também foram feitos testes de responsividade para assegurar o bom funcionamento da aplicação em diferentes tamanhos de tela (desktop, tablet e smartphone).
+
+- **Testes de Integração e Unidade (Back-end)**
+No back-end, foram realizados testes de integração para verificar a comunicação entre os módulos da aplicação, como conexão com o banco de dados e resposta dos endpoints da API.
+Também foram implementados testes de unidade com JUnit, visando garantir o correto funcionamento de métodos críticos, especialmente nos cálculos de indicadores, controle de acesso e manipulação dos dados recebidos do Taiga.
+
+- **Análise Estática com SonarQube**
+Utilizamos o SonarQube como ferramenta de análise estática de código, permitindo identificar problemas como código duplicado, complexidade ciclomática, vulnerabilidades e más práticas.
+A análise contribuiu para a melhoria da legibilidade, manutenibilidade e segurança da aplicação.
 
 ## 09. Planejamento e Execução
 O projeto foi desenvolvido com base na metodologia Scrum, um framework ágil amplamente utilizado para o gerenciamento de projetos de software. Essa abordagem proporcionou maior organização, visibilidade e flexibilidade durante a execução das tarefas, permitindo ajustes contínuos conforme as necessidades do cliente.
