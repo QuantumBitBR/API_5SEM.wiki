@@ -1,6 +1,3 @@
-
-# Regras de Desenvolvimento
-
 ## Padrões de Commit
 ### Objetivo
 Garantir que as mensagens de commit sejam claras, descritivas e sigam um formato consistente, baseado no **Conventional Commits**.
