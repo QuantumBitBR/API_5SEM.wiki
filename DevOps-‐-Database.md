@@ -49,7 +49,7 @@ A estrutura adotada permite mais controle sobre as alterações no banco e menor
 ### Regras de Desenvolvimento
 
 - Uso obrigatório de versionamento.
-- Nomeclatura padrão para arquivos: `tipo_tabela_nome_versao.sql`.
+- Nomeclatura padrão para arquivos: `v1.0.sql`.
 
 ### Solução do Produto
 
