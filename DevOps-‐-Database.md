@@ -54,6 +54,10 @@ A estrutura adotada permite mais controle sobre as alterações no banco e menor
 ### Solução do Produto
 
 O DW foi projetado para agregar dados de diferentes fontes do sistema, transformando-os em estruturas otimizadas para análise, com foco em desempenho e rastreabilidade.
+Para criar uma versão execute: 
+```
+liquibase generateChangeLog
+```
 
 ### Diagrama de arquitetura e compatibilidades
 
