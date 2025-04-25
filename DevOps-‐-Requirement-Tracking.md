@@ -10,7 +10,8 @@ O sistema Stratify foi idealizado com o objetivo de oferecer uma plataforma de a
 
 ## 2. Rastreabilidade de Commits e Requisitos  
 ### Objetivo  
-Estabelecer a ligação clara entre alterações de código e requisitos do sistema, garantindo rastreabilidade desde a implementação até a origem no Jira.  
+Estabelecer a ligação clara entre alterações de código e requisitos do sistema, garantindo rastreabilidade desde a implementação até a origem no Jira.
+Para realizar a conexão das entregas com os requisitos, será feita a ligação da ferramenta Git com o Jira, garantindo assim a transparência e confirmação do que será desenvolvido. Esta conexão é realizada através da mensagem do commit, definindo assim uma atenção e observação rígida nos commits a serem realizados.
 
 ### Contexto  
 - Cada commit deve referenciar a tarefa correspondente no Jira.  
@@ -35,7 +36,7 @@ Detalhes técnicos sobre tipos de commit e padrões estão disponíveis no docum
 
 ---
 
-## 4. Requisitos e Rastreabilidade
+## 3. Requisitos e Rastreabilidade (a ser corrigido)
 
 A seguir, são detalhados os requisitos funcionais levantados, incluindo sua rastreabilidade (datas, status, descrição detalhada, critérios de aceitação e ligação com Jira).
 
