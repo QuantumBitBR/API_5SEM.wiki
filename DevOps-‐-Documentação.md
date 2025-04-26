@@ -1,4 +1,4 @@
-# 🧾 Padrão de Documentação - Equipe QuantumBitBR
+#  Padrão de Documentação - Equipe QuantumBitBR
 
 ## 1. Introdução
 
@@ -15,7 +15,7 @@ A documentação abrange todo o ciclo do projeto: o que será feito, como será 
 
 Esta seção será dedicada à documentação relacionada à implementação de práticas DevOps pela equipe.
 
-#### 📄 Páginas da seção:
+####  Páginas da seção:
 
 1. **Visão Geral**
    - **Objetivo:** Explicar o conceito de cada prática (ex: CI/CD, IaC, Testes Automatizados).
@@ -40,7 +40,7 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 ### 2.2 Seção: **Produto & Desenvolvimento**
 **Foco:** Regras do time e detalhes técnicos do produto.
 
-#### 📄 Páginas da seção:
+####  Páginas da seção:
 
 1. **Regras de Desenvolvimento**
    - **Padrões de Código:** Convenções adotadas (ex: padrão de commits, nomenclaturas).
@@ -66,7 +66,7 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 ### 2.3 Seção: **Progressão por Sprint**
 **Foco:** Acompanhamento do desenvolvimento por ciclo de sprint.
 
-#### 📄 Formato das páginas por Sprint:
+####  Formato das páginas por Sprint:
 
 - **Entregas**
   - Resumo da sprint.
