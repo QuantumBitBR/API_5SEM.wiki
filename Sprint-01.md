@@ -41,4 +41,7 @@ Nesta sprint, foram concluídas quatro user stories com foco na visualização d
 - Como o time é novo, ainda em fase de adaptação à cultura e aos processos internos, houve impactos adicionais no fluxo das entregas.  
 - Uma reunião de alinhamento foi realizada para discutir os pontos críticos, levantar soluções e definir ações preventivas para evitar a recorrência desses problemas em sprints futuras.
 
+
+### Apresentação em PPT
+
 <a href="https://github.com/QuantumBitBR/API_5SEM/blob/main/docs/apresenta%C3%A7%C3%B5es/Sprint01-Review.pptx">Apresentação da Sprint Review</a>
