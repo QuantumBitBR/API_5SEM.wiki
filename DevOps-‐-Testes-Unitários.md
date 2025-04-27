@@ -1,6 +1,5 @@
-# 📚 DevOps - Testes Unitários para Services
-
-## 🖎 Visão Geral
+# DevOps - Testes Unitários
+## Visão Geral
 
 ### Conceito
 Testes unitários garantem a validação isolada e segura da lógica de negócio das classes de Service, utilizando práticas modernas de desenvolvimento orientado a testes (TDD/BDD).  
@@ -15,7 +14,7 @@ Cada método de negócio relevante deve possuir cobertura adequada.
 
 ---
 
-## 🛠️ Implementação
+## Implementação
 
 ### Stack de Testes Utilizada
 - **JUnit 5** (`@Test`, `@BeforeEach`)
@@ -127,7 +126,7 @@ class EmailServiceTest {
 
 ---
 
-## 🎨 Diagrama de Fluxo de um Teste Unitário
+## Diagrama de Fluxo de um Teste Unitário
 
 ```mermaid
 flowchart TD
@@ -143,14 +142,14 @@ flowchart TD
 
 ---
 
-## 💬 Exemplos de Implementação no Projeto
+## Exemplos de Implementação no Projeto
 - `EmailServiceTest`
 - `FatoEficienciaUserStoryServiceTest`
 - `UsuarioServiceTest`
 
 ---
 
-## 🚀 Benefícios para o Projeto
+## Benefícios para o Projeto
 - Maior confiança em releases.
 - Documentação viva da lógica implementada.
 - Facilidade na manutenção e expansão do código.
@@ -158,15 +157,13 @@ flowchart TD
 
 ---
 
-## 📢 Observação Importante
+## Observação Importante
 Para regras de negócio mais complexas, crie **um teste para cada cenário relevante**, assegurando cobertura ampla dos comportamentos possíveis.
 
 ---
 
-## 💬 Em caso de dúvidas
+## Em caso de dúvidas
 - Consulte exemplos de testes no repositório.
 - Fale com o time de arquitetura.
 
 ---
-
-👉 Documento adaptado conforme o padrão oficial de documentação da Equipe QuantumBitBR.
