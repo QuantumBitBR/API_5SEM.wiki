@@ -1,32 +1,30 @@
-📚 DevOps - Testes Automatizados: Testes Unitários para Services
-🔎 Visão Geral
-Conceito
-Testes unitários garantem a validação isolada e segura da lógica de negócio das classes de Service, utilizando práticas modernas de desenvolvimento orientado a testes (TDD/BDD).
+# 📚 DevOps - Testes Automatizados: Testes Unitários para Services
+
+## 🖎 Visão Geral
+
+### Conceito
+Testes unitários garantem a validação isolada e segura da lógica de negócio das classes de Service, utilizando práticas modernas de desenvolvimento orientado a testes (TDD/BDD).  
 Cada método de negócio relevante deve possuir cobertura adequada.
 
-Relevância para o projeto
-Confiança nas alterações de código.
+### Relevância para o projeto
+- Confiança nas alterações de código.
+- Documentação viva da lógica implementada.
+- Detecção precoce de erros e regressões.
+- Facilidade para refatorações seguras.
+- Redução de falhas em produção.
 
-Documentação viva da lógica implementada.
+---
 
-Detecção precoce de erros e regressões.
+## 🛠️ Implementação
 
-Facilidade para refatorações seguras.
+### Stack de Testes Utilizada
+- **JUnit 5** (`@Test`, `@BeforeEach`)
+- **Mockito** (`@Mock`, `@InjectMocks`, `when`, `verify`)
+- **AssertJ** ou asserções padrão do JUnit
+- **Spring Boot Starter Test** como dependência principal
 
-Redução de falhas em produção.
-
-🛠️ Implementação
-Stack de Testes Utilizada
-JUnit 5 (@Test, @BeforeEach)
-
-Mockito (@Mock, @InjectMocks, when, verify)
-
-AssertJ ou asserções padrão do JUnit
-
-Spring Boot Starter Test como dependência principal
-
-Dependências no pom.xml
-
+### Dependências no `pom.xml`
+```xml
 <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-test</artifactId>
@@ -38,24 +36,24 @@ Dependências no pom.xml
     <artifactId>mockito-core</artifactId>
     <scope>test</scope>
 </dependency>
+```
 
-<html>
-<body>
-<!--StartFragment--><h3 data-start="1334" data-end="1368" class="">Estrutura de um Teste Unitário</h3>
-<div class="group pointer-events-none relative flex justify-center *:pointer-events-auto"><span class="pointer-events-none absolute start-full top-4 z-10 hidden h-full w-fit ps-2 md:block" data-state="closed"><button class="hover:bg-token-main-surface-secondary text-token-text-secondary pointer-events-auto rounded-lg px-1 py-1 opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-md-heavy"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg></button></span><div class="tableContainer horzScrollShadows relative">
-Fase | O que fazer
--- | --
-Arrange | Configurar mocks, entradas e expectativas
-Act | Executar o método a ser testado
-Assert | Verificar se o comportamento esperado ocorreu
+---
 
-</div></div>
-<hr data-start="1735" data-end="1738" class="">
-<h3 data-start="1740" data-end="1759" class="">Exemplo Prático</h3>
-<p data-start="1760" data-end="1830" class="">Testando o método <code data-start="1778" data-end="1804">enviarEmailSenhaResetada</code> da classe <code data-start="1815" data-end="1829">EmailService</code>:</p><!--EndFragment-->
-</body>
-</html>
+### Estrutura de um Teste Unitário
 
+| Fase    | O que fazer                                               |
+|---------|------------------------------------------------------------|
+| Arrange | Configurar mocks, entradas e expectativas                  |
+| Act     | Executar o método a ser testado                             |
+| Assert  | Verificar se o comportamento esperado ocorreu              |
+
+---
+
+### Exemplo Prático
+Testando o método `enviarEmailSenhaResetada` da classe `EmailService`:
+
+```java
 package com.quantum.stratify.services;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -97,3 +95,78 @@ class EmailServiceTest {
         assertTrue(mensagemEnviada.getText().contains(novaSenha));
     }
 }
+```
+
+---
+
+### Regras Gerais para Testes de Services
+- Isolar dependências usando `@Mock`.
+- Não testar repositórios (`JpaRepository`) — responsabilidade dos testes de integração.
+- Nome dos métodos de teste deve ser descritivo (em português ou inglês padronizado):
+  - `deveCalcularTempoMedioPorProjeto()`
+  - `shouldReturnProjectListByUserId()`
+- Cobrir **fluxos positivos** (sucesso) e **fluxos negativos** (exceções).
+- Evitar chamadas reais a banco de dados ou SMTP — apenas mocks.
+
+---
+
+### Checklist de Qualidade para Testes Unitários
+- [x] Service testado isoladamente
+- [x] Mocks utilizados corretamente
+- [x] Verificações (`verify`) aplicadas
+- [x] Todos os fluxos de regras de negócio cobertos
+- [x] Nome dos métodos de teste descritivo
+- [x] Código de teste limpo e organizado
+
+---
+
+### Boas Práticas Adicionais
+- Usar `@ExtendWith(MockitoExtension.class)` para simplificar mocks (opcional).
+- Utilizar `@DisplayName` para documentar melhor os testes.
+- Priorizar testes de **comportamento** além de apenas **estado**.
+
+---
+
+## 🎨 Diagrama de Fluxo de um Teste Unitário
+
+```mermaid
+flowchart TD
+    A[Início do Teste Unitário] --> B[Arrange: Configurações e Mocks]
+    B --> C[Act: Execução do método testado]
+    C --> D[Assert: Verificação dos resultados]
+    D --> E{Resultado esperado?}
+    E -- Sim --> F[Teste passa ✅]
+    E -- Não --> G[Teste falha ❌]
+    F --> H[Fim do Teste]
+    G --> H
+```
+
+---
+
+## 💬 Exemplos de Implementação no Projeto
+- `EmailServiceTest`
+- `FatoEficienciaUserStoryServiceTest`
+- `UsuarioServiceTest`
+
+---
+
+## 🚀 Benefícios para o Projeto
+- Maior confiança em releases.
+- Documentação viva da lógica implementada.
+- Facilidade na manutenção e expansão do código.
+- Redução de falhas em produção.
+
+---
+
+## 📢 Observação Importante
+Para regras de negócio mais complexas, crie **um teste para cada cenário relevante**, assegurando cobertura ampla dos comportamentos possíveis.
+
+---
+
+## 💬 Em caso de dúvidas
+- Consulte exemplos de testes no repositório.
+- Fale com o time de arquitetura.
+
+---
+
+👉 Documento adaptado conforme o padrão oficial de documentação da Equipe QuantumBitBR.
