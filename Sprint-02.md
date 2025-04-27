@@ -44,7 +44,11 @@ Nesta sprint, foram concluídas cinco user stories com foco em ampliar a visuali
 **Análise da Sprint:**
 
 ```
-INCLUIR CONSIDERAÇÕES DE PROCESSOS - SM
+- Nesta sprint aprimoramos os processos de desenvolvimentos aplicando dailies obrigatórias
+- Sprint contou com um feriado prolongado que fez com que a equipe trabalhasse mais durante as aulas
+- Não houveram impedimentos técnicos que atrapalhasse o desenvolvimento
+- Na segunda semana da Sprint a equipe recebeu um novo integrante e foi necessário realizar um onboarding
+
 ```
 
 ---
