@@ -38,9 +38,8 @@ Nesta sprint, foram concluídas cinco user stories com foco em ampliar a visuali
 
 ### Burndown Chart
 
-```
-INSERIR BURNDOWN CHART - SM
-```
+![image](https://github.com/user-attachments/assets/236897a5-ff9b-4dee-8c57-0b20622f19e0)
+
 
 **Análise da Sprint:**
 
