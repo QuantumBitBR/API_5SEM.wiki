@@ -209,10 +209,15 @@ Esta seção tem como objetivo orientar o usuário no acesso e utilização da p
 
 ### 1.2 Navegação pelo Dashboard
 - Após o login, você será direcionado ao dashboard principal.
-- Utilize os filtros disponíveis (por período, etiqueta, status, colaborador) para personalizar a visualização dos indicadores.
+- Utilize os filtros disponíveis (projeto e colaborador) para personalizar a visualização dos indicadores.
 - Os gráficos são interativos e exibem os principais dados relacionados ao fluxo de trabalho dos projetos.
 
-Caso necessário, clique no botão de exportação para gerar relatórios em formato PDF ou CSV.
+### 1.3 Gerenciamento de Usuário
+- Navega para a aba de Usuários caso seja ADMIN. 
+- Para habilitar e desabilitar o usuários utilize a opção disponível.
+- Para resetar a senha do usuário (envio da nova senha por e-mail de forma automática) clique no botão resetar senha.
+- Para selecionar o gestor do usuário Operador/Funcionário, utilize o dropdown de Gestores.
+- Para atribuir/modificar o tipo de usuário, utilize o dropdown de roles.
 
 ### 1.3 Execução dos Projetos
 Para executar cada módulo do sistema individualmente, acesse os repositórios a seguir:
