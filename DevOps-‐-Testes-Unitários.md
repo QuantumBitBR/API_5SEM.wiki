@@ -1,4 +1,4 @@
-# 📚 DevOps - Testes Automatizados: Testes Unitários para Services
+# 📚 DevOps - Testes Unitários para Services
 
 ## 🖎 Visão Geral
 
