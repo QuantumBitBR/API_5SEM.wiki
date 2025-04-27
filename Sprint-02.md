@@ -1,0 +1,57 @@
+# Progressão por Sprint
+
+## Sprint 02 — 07/04/2025 - 27/04/2025
+
+### Entregas
+
+Nesta sprint, foram concluídas cinco user stories com foco em ampliar a visualização dos indicadores essenciais, melhorar a gestão de usuários e permitir o acesso seguro ao sistema. As funcionalidades visam aprimorar a experiência de uso, apoiar a análise de produtividade individual e de times, além de reforçar a segurança de acesso.
+
+**User Stories entregues:**
+
+- **US05 – Indicadores por Colaborador:**  
+  Como usuário admin e gestor, desejo visualizar os indicadores por colaborador para acompanhar a produtividade individual e distribuir melhor as tarefas.
+
+- **US06 – Indicadores por Time:**  
+  Como usuário admin, desejo visualizar os indicadores de todos os times para obter uma visão global do desempenho e tomar decisões estratégicas.
+
+- **US07 – Autenticação de Usuário:**  
+  Como usuário, desejo realizar autenticação com meu usuário e senha para garantir segurança aos dados e restringir o acesso apenas a usuários autorizados.
+
+- **US08 – Gerenciamento de Contas de Usuário:**  
+  Como admin, desejo gerenciar as contas de usuário para controlar o acesso à ferramenta e gerenciar permissões de uso.
+
+- **US09 – Indicadores do Operador:**  
+  Como usuário operador, desejo visualizar somente os meus indicadores para acompanhar minha própria produtividade e desempenho.
+
+---
+
+### Resultados
+
+**Funcionalidades Implementadas:**
+
+- Visualização de indicadores individuais por colaborador.
+- Autenticação de usuário com login e senha.
+- Gerenciamento de contas e permissões de usuários.
+- Visualização de indicadores restritos para perfil operador.
+
+--- 
+
+### Burndown Chart
+
+```
+INSERIR BURNDOWN CHART - SM
+```
+
+**Análise da Sprint:**
+
+```
+INCLUIR CONSIDERAÇÕES DE PROCESSOS - SM
+```
+
+---
+
+### Apresentação em PPT + Vídeo
+
+```
+INSERIR APÓS A APRESENTAÇÃO - PO
+```
