@@ -1,7 +1,5 @@
 # Rastreabilidade de Requisitos - Stratify
 
-**OBS:** Documento em desenvolvimento
-
 ---
 
 ## 1. Introdução
