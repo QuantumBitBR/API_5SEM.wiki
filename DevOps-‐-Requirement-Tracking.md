@@ -117,3 +117,27 @@ O sistema deverá disponibilizar um manual do usuário completo, acessível dent
 ### RNF04 – Modelagem do Banco de Dados
 O banco de dados do sistema deverá ser modelado de forma eficiente e otimizada para garantir o bom desempenho da aplicação. A modelagem incluirá tabelas que armazenem informações de cards, usuários, projetos, histórico de movimentações e outras entidades necessárias para o funcionamento do sistema. A modelagem deverá ser validada pela equipe de desenvolvimento e otimizada para consultas rápidas e eficientes.
 
+## 5. Rastreabilidade e ferramentas
+
+### Atribuição de User Stories e Requisitos no Jira
+
+No Jira, as Tasks são vinculadas às User Stories, e as User Stories atendem aos Requisitos vinculados proporcionalmente. Esse relacionamento é essencial para garantir que o trabalho seja realizado de acordo com as expectativas do cliente e que o progresso seja rastreado corretamente. 
+
+Essa estrutura ajuda a manter o foco no que precisa ser feito e assegura que as funcionalidades desenvolvidas correspondam aos Requisitos do sistema.
+
+### Relação entre Requisitos e User Stories
+
+Para facilitar o acompanhamento do progresso, a tabela a seguir mostra como cada Requisito está relacionado à User Story correspondente. Isso permite entender facilmente como os Requisitos são atendidos pelas User Stories, seguindo a organização do Jira.
+
+| **Requisito** | **User Story** |
+|---------------|----------------|
+| RF01 – Quantidade de cards por etiqueta | US01 – Como gestor, desejo visualizar a quantidade de cards por etiqueta no dashboard para otimizar a alocação de recursos. |
+| RF02 – Quantidade de cards criados por período | US02 – Como gestor, desejo monitorar a quantidade de cards criados por período para ajustar o planejamento do projeto. |
+| RF03 – Quantidade de cards finalizados por período | US03 – Como gestor, desejo verificar a quantidade de cards finalizados para avaliar o progresso da equipe. |
+| RF04 – Quantidade de cards por status | US04 – Como operador, desejo ver os cards organizados por status no kanban para gerenciar minhas tarefas de forma eficiente. |
+| RF05 – Tempo médio de execução do card | US05 – Como gestor, desejo acompanhar o tempo médio de execução dos cards para identificar e corrigir gargalos. |
+| RF06 – Cards por colaborador | US06 – Como gestor, desejo ver a quantidade de cards atribuídos a cada colaborador para equilibrar a carga de trabalho. |
+| RF07 – Retrabalhos | US07 – Como gestor, desejo identificar os cards que sofreram retrabalho para reduzir suas ocorrências no futuro. |
+| RF08 – Controle de acesso por níveis | US08 – Como administrador, desejo implementar controle de acesso por níveis (Operador, Gestor, Admin) para garantir a segurança das informações. |
+
+Esse processo de organização permite que o desenvolvimento seja claro e bem direcionado, com **Requisitos**, **User Stories** e **Tasks** alinhados e rastreados de forma eficiente no **Jira**.
