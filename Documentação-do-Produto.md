@@ -162,10 +162,6 @@ A identidade visual do sistema foi construída com base em uma paleta harmônica
 
 Essa combinação visa oferecer uma experiência visual agradável, com contraste adequado para leitura e uso prolongado, tanto em ambientes desktop quanto mobile.
 
-```
-INSERIR OS PRINTS DAS TELAS
-```
-
 ## 8. Testes Realizados
 Durante o desenvolvimento do sistema, foram realizados diferentes tipos de testes com o objetivo de garantir a qualidade, estabilidade e desempenho das funcionalidades entregues. Abaixo estão descritas as principais abordagens adotadas:
 
@@ -206,11 +202,14 @@ Esta seção tem como objetivo orientar o usuário no acesso e utilização da p
 - Acesse o sistema por meio de um navegador web compatível (Google Chrome, Mozilla Firefox, etc.).
 - Digite suas credenciais de login (e-mail e senha) fornecidas pelo administrador do sistema.
 - Clique em “Entrar”.
+![image](https://github.com/user-attachments/assets/f76b1ff5-0f69-4ce1-8a59-cbe797953853)
 
 ### 1.2 Navegação pelo Dashboard
 - Após o login, você será direcionado ao dashboard principal.
 - Utilize os filtros disponíveis (projeto e colaborador) para personalizar a visualização dos indicadores.
 - Os gráficos são interativos e exibem os principais dados relacionados ao fluxo de trabalho dos projetos.
+![image](https://github.com/user-attachments/assets/1db59764-9d8b-4e9b-ba60-6189f6524847)
+![image](https://github.com/user-attachments/assets/0947058b-9609-444b-bf05-7a2a91f6b3b4)
 
 ### 1.3 Gerenciamento de Usuário
 - Navega para a aba de Usuários caso seja ADMIN. 
@@ -218,6 +217,7 @@ Esta seção tem como objetivo orientar o usuário no acesso e utilização da p
 - Para resetar a senha do usuário (envio da nova senha por e-mail de forma automática) clique no botão resetar senha.
 - Para selecionar o gestor do usuário Operador/Funcionário, utilize o dropdown de Gestores.
 - Para atribuir/modificar o tipo de usuário, utilize o dropdown de roles.
+![image](https://github.com/user-attachments/assets/7776ba1c-124d-423e-ab6d-2fb5716d56b0)
 
 ### 1.3 Execução dos Projetos
 Para executar cada módulo do sistema individualmente, acesse os repositórios a seguir:
