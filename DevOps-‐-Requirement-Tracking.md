@@ -127,15 +127,22 @@ Essa estrutura ajuda a manter o foco no que precisa ser feito e assegura que as 
 
 Para facilitar o acompanhamento do progresso, a tabela a seguir mostra como cada Requisito está relacionado à User Story correspondente. Isso permite entender facilmente como os Requisitos são atendidos pelas User Stories, seguindo a organização do Jira.
 
-| **Requisito** | **User Story** |
-|---------------|----------------|
-| RF01 – Quantidade de cards por etiqueta | US01 – Como gestor, desejo visualizar a quantidade de cards por etiqueta no dashboard para otimizar a alocação de recursos. |
-| RF02 – Quantidade de cards criados por período | US02 – Como gestor, desejo monitorar a quantidade de cards criados por período para ajustar o planejamento do projeto. |
-| RF03 – Quantidade de cards finalizados por período | US03 – Como gestor, desejo verificar a quantidade de cards finalizados para avaliar o progresso da equipe. |
-| RF04 – Quantidade de cards por status | US04 – Como operador, desejo ver os cards organizados por status no kanban para gerenciar minhas tarefas de forma eficiente. |
-| RF05 – Tempo médio de execução do card | US05 – Como gestor, desejo acompanhar o tempo médio de execução dos cards para identificar e corrigir gargalos. |
-| RF06 – Cards por colaborador | US06 – Como gestor, desejo ver a quantidade de cards atribuídos a cada colaborador para equilibrar a carga de trabalho. |
-| RF07 – Retrabalhos | US07 – Como gestor, desejo identificar os cards que sofreram retrabalho para reduzir suas ocorrências no futuro. |
-| RF08 – Controle de acesso por níveis | US08 – Como administrador, desejo implementar controle de acesso por níveis (Operador, Gestor, Admin) para garantir a segurança das informações. |
+| RF \ US | US01 | US02 | US03 | US04 | US05 | US06 | US07 | US08 | US09 | US10 | US11 | US12 |
+|---------|------|------|------|------|------|------|------|------|------|------|------|------|
+| RF01    |  X   |      |      |      |      |      |      |      |      |      |      |      |
+| RF02    |      |  X   |      |      |      |      |      |      |      |      |      |      |
+| RF03    |      |  X   |      |      |      |      |      |      |      |      |      |      |
+| RF04    |      |      |  X   |      |      |      |      |      |      |      |      |      |
+| RF05    |      |      |      |  X   |      |      |      |      |      |      |      |      |
+| RF06    |      |      |      |      |  X   |   X  |      |      |      |      |      |      |
+| RF07    |      |      |      |      |      |      |      |      |      |      |      |      |
+| RF08    |      |      |      |      |      |      |  X   |  X   |  X   |  X   |      |      |
+| RF09    |      |      |      |      |      |      |      |      |      |      |  X   |      |
+| RF10    |      |      |      |      |      |      |      |      |      |      |      |  X   |
+| RNF01   |  X   |  X   |  X   |  X   |  X   |   X  |  X   |  X   |  X   |  X   |  X   |  X   |
+| RNF02   |      |      |      |      |      |      |      |      |      |      |      |      |
+| RNF03   |      |      |      |      |      |      |      |      |      |      |      |      |
+| RNF04   |      |      |      |      |      |      |      |      |      |      |      |      |
+
 
 Esse processo de organização permite que o desenvolvimento seja claro e bem direcionado, com **Requisitos**, **User Stories** e **Tasks** alinhados e rastreados de forma eficiente no **Jira**.
