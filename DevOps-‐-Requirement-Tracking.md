@@ -115,7 +115,7 @@ O sistema deverá disponibilizar um manual do usuário completo, acessível dent
 ### RNF04 – Modelagem do Banco de Dados
 O banco de dados do sistema deverá ser modelado de forma eficiente e otimizada para garantir o bom desempenho da aplicação. A modelagem incluirá tabelas que armazenem informações de cards, usuários, projetos, histórico de movimentações e outras entidades necessárias para o funcionamento do sistema. A modelagem deverá ser validada pela equipe de desenvolvimento e otimizada para consultas rápidas e eficientes.
 
-## 5. Rastreabilidade e ferramentas
+## 6. Rastreabilidade e ferramentas
 
 ### Atribuição de User Stories e Requisitos no Jira
 
