@@ -4,22 +4,22 @@
 
 Este documento define o **padrão de documentação** utilizado pela **Equipe QuantumBitBR** no **GitHub Wiki**, com o objetivo de garantir **consistência**, **clareza** e **facilidade de manutenção**.
 
-A documentação abrange todo o ciclo do projeto: o que será feito, como será feito, quais tecnologias e processos serão utilizados. Cada página do Wiki será focada em um tópico específico, conforme descrito abaixo.
+A documentação abrange todo o ciclo do projeto: o que será feito, como será feito, quais tecnologias e processos serão utilizados. A documentação do projeto será feita no GitWiki descrevendo todo o processo do produto, divido em paginas dentro da GitWiki. Cada página do Wiki será focada em um tópico específico, conforme descrito nas próximas seções do documento.
 
 ---
 
 ## Estrutura Geral
 
-### Seção: **DevOps**
+### 1ºSeção: **DevOps**
 **Foco:** Processos, ferramentas e decisões técnicas.
 
-Esta seção será dedicada à documentação relacionada à implementação de práticas DevOps pela equipe.
+Esta seção será dedicada à documentação relacionada à implementação de práticas DevOps pela equipe, cada membro dentro da equipe QuantumBitBr tem sua responsabilidade no DevOps e terá uma pagina dedicada para sua parte da implementação mostrando como será feito esse processo dentro da equipe.
 
-####  Páginas da seção:
+####  Divisão da Pagina:
 
 1. **Visão Geral**
-   - **Objetivo:** Explicar o conceito de cada prática (ex: CI/CD, IaC, Testes Automatizados).
-   - **Relevância para o projeto:** Descrever a importância e impacto da prática no contexto do projeto.
+   - **Objetivo:** Explicar o conceito da prática de DevOps e quais seriam as qualidade e importâncias da implementação desse processo dentro da equipe (ex: CI/CD, IaC, Testes Automatizados).
+   - **Relevância para o projeto:** Descrever a importância e impacto da prática no contexto do projeto, como quais foram os pros e contras da implementação dentro da equipe, também descrever quais foram as dificuldades e problemas, caso houver, dentro do processo.
 
 2. **Implementação**
    - **O que foi feito:** Passo a passo da configuração (ex: arquivos `.yml`, scripts Terraform).
@@ -37,7 +37,7 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 
 ---
 
-### Seção: **Produto & Desenvolvimento**
+### 2ºSeção: **Produto & Desenvolvimento**
 **Foco:** Regras do time e detalhes técnicos do produto.
 
 ####  Páginas da seção:
@@ -63,7 +63,7 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 
 ---
 
-### Seção: **Progressão por Sprint**
+### 3ºSeção: **Progressão das Entregas por Sprint**
 **Foco:** Acompanhamento do desenvolvimento por ciclo de sprint.
 
 ####  Formato das páginas por Sprint:
