@@ -26,6 +26,8 @@ SCRUM-123-feat(login): adds authentication with Google
 Manter um padrão consistente para a criação de branches.
 
 ### Diretrizes
+- **Branches Principais**:
+  - As branchs principais para o projeto seriam a `main` sendo a principal branch do projeto com o entrega mais atualizada do projeto, e as branches de `sprint`, sendo elas feita uma para cada entrega de sprint e sendo a sprint onde seriam feito os PR novos dentro do processo de desenvolvimento, alguns exemplos de branches de sprint seriam `sprint-01` `sprint-02`
 - **Branches de Feature**:
   - Comece com `feat-{numero-da-task}-task-{nome}` (ex: `feat-{numero-da-task}-criar-login`).
 - **Branches de Hotfix**:
