@@ -4,7 +4,9 @@
 
 Este documento define o **padrão de documentação** utilizado pela **Equipe QuantumBitBR** no **GitHub Wiki**, com o objetivo de garantir **consistência**, **clareza** e **facilidade de manutenção**.
 
-A documentação abrange todo o ciclo do projeto: o que será feito, como será feito, quais tecnologias e processos serão utilizados. A documentação do projeto será feita no GitWiki descrevendo todo o processo do produto, divido em paginas dentro da GitWiki. Cada página do Wiki será focada em um tópico específico, conforme descrito nas próximas seções do documento.
+A documentação do projeto será feita no **GitWiki** descrevendo todo o processo do produto, divido em paginas dentro da **GitWiki**. Cada página do Wiki será focada em um tópico específico, conforme descrito nas próximas seções do documento.
+
+A documentação abrange todo o ciclo do projeto: o que será feito, como será feito, quais tecnologias e processos serão utilizados. 
 
 ---
 
