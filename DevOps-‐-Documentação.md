@@ -19,6 +19,7 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 
 1. **Visão Geral**
    - **Objetivo:** Explicar o conceito da prática de DevOps e quais seriam as qualidade e importâncias da implementação desse processo dentro da equipe (ex: CI/CD, IaC, Testes Automatizados).
+
    - **Relevância para o projeto:** Descrever a importância e impacto da prática no contexto do projeto, como quais foram os pros e contras da implementação dentro da equipe, também descrever quais foram as dificuldades e problemas, caso houver, dentro do processo.
 
 2. **Implementação**
