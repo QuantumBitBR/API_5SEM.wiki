@@ -1,6 +1,6 @@
 #  Padrão de Documentação - Equipe QuantumBitBR
 
-## 1. Introdução
+## Introdução
 
 Este documento define o **padrão de documentação** utilizado pela **Equipe QuantumBitBR** no **GitHub Wiki**, com o objetivo de garantir **consistência**, **clareza** e **facilidade de manutenção**.
 
@@ -8,9 +8,9 @@ A documentação abrange todo o ciclo do projeto: o que será feito, como será 
 
 ---
 
-## 2. Estrutura Geral
+## Estrutura Geral
 
-### 2.1 Seção: **DevOps**
+### Seção: **DevOps**
 **Foco:** Processos, ferramentas e decisões técnicas.
 
 Esta seção será dedicada à documentação relacionada à implementação de práticas DevOps pela equipe.
@@ -37,7 +37,7 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 
 ---
 
-### 2.2 Seção: **Produto & Desenvolvimento**
+### Seção: **Produto & Desenvolvimento**
 **Foco:** Regras do time e detalhes técnicos do produto.
 
 ####  Páginas da seção:
@@ -63,7 +63,7 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 
 ---
 
-### 2.3 Seção: **Progressão por Sprint**
+### Seção: **Progressão por Sprint**
 **Foco:** Acompanhamento do desenvolvimento por ciclo de sprint.
 
 ####  Formato das páginas por Sprint:
