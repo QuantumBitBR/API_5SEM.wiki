@@ -5,12 +5,10 @@
 ## 1. Introdução
 Este documento tem como objetivo apresentar a rastreabilidade dos requisitos funcionais e não funcionais do sistema Stratify. O processo de rastreabilidade visa garantir que todos os requisitos levantados durante a fase de levantamento foram devidamente compreendidos, documentados e implementados conforme esperado.
 
----
 
 ## 2. Objetivo do Sistema
 O sistema Stratify foi idealizado com o objetivo de oferecer uma plataforma de apoio à gestão de projetos, integrando-se ao Taiga e permitindo a visualização de indicadores essenciais para o acompanhamento do fluxo de trabalho. O sistema conta com níveis de acesso diferenciados (operadores, gestores e administradores) e será acompanhado de uma API para integração com outras ferramentas de gestão.
 
----
 
 ## 3. Rastreabilidade de Commits e Requisitos
 
@@ -135,7 +133,7 @@ Para facilitar o acompanhamento do progresso, a tabela a seguir mostra como cada
 | RF04    |      |      |  X   |      |      |      |      |      |      |      |      |      |
 | RF05    |      |      |      |  X   |      |      |      |      |      |      |      |      |
 | RF06    |      |      |      |      |  X   |   X  |      |      |      |      |      |      |
-| RF07    |      |      |      |      |      |      |      |      |      |      |      |      |
+| RF07    |      |      |      |      |  X   |      |      |  X   |      |      |      |      |
 | RF08    |      |      |      |      |      |      |  X   |  X   |  X   |  X   |      |      |
 | RF09    |      |      |      |      |      |      |      |      |      |      |  X   |      |
 | RF10    |      |      |      |      |      |      |      |      |      |      |      |  X   |
@@ -146,3 +144,27 @@ Para facilitar o acompanhamento do progresso, a tabela a seguir mostra como cada
 
 
 Esse processo de organização permite que o desenvolvimento seja claro e bem direcionado, com **Requisitos**, **User Stories** e **Tasks** alinhados e rastreados de forma eficiente no **Jira**.
+
+### Pre-commit
+
+O pre-commit é uma ferramenta configurada para executar hooks automáticos antes que um commit seja efetuado. Ela é fundamental para reforçar a qualidade e a consistência do código desde o início do processo de versionamento.
+
+Esses hooks incluem:
+
+   - Correção automática de formatação (ex: prettier, black);
+
+   - Verificação de padrões e erros comuns (eslint, flake8);
+
+   - Prevenção de commits com falhas de estilo, espaços em branco desnecessários ou código não padronizado.
+
+Principais benefícios:
+
+   - Redução de erros triviais antes mesmo de subir o código;
+
+   - Padronização entre todos os membros da equipe;
+
+   - Agilidade nas revisões de código;
+
+   - Adoção de boas práticas de forma automatizada e constante.
+
+Essa prática complementa o uso do Jira e do GitHub, fortalecendo a rastreabilidade e o controle de qualidade do projeto.
