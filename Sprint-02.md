@@ -53,6 +53,4 @@ Nesta sprint, foram concluídas cinco user stories com foco em ampliar a visuali
 
 ### Apresentação em PPT + Vídeo
 
-```
-INSERIR APÓS A APRESENTAÇÃO - PO
-```
+<a href="https://github.com/QuantumBitBR/API_5SEM/blob/main/docs/apresenta%C3%A7%C3%B5es/Sprint02-Review.pptx"/>Apresentação em PPT da Sprint Review</a>
