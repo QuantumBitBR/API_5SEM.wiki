@@ -25,13 +25,16 @@ Esta seção será dedicada à documentação relacionada à implementação de 
    - **Relevância para o projeto:** Descrever a importância e impacto da prática no contexto do projeto, como quais foram os pros e contras da implementação dentro da equipe, também descrever quais foram as dificuldades e problemas, caso houver, dentro do processo.
 
 2. **Implementação**
-   - **O que foi feito:** Passo a passo da configuração (ex: arquivos `.yml`, scripts Terraform).
-   - **Desafios e soluções:** Problemas enfrentados e como foram resolvidos.  
+   - **O que foi feito:** Explicação de como foi feito a implementação dentro do grupo junto de uma explicação básica e breve de como é a implementação técnica dentro do processo da equipe(ex: arquivos `.yml`, scripts Terraform).
+
+   - **Desafios e soluções:** Problemas enfrentados e como foram resolvidos. 
+ 
      *Exemplo:*  
      > A configuração inicial do GitHub Actions falhava devido a permissões inadequadas no IAM da AWS. Ajustamos as permissões e adicionamos um role com escopo reduzido.
 
 3. **Justificativas**
-   - **Tecnologias Escolhidas:** Comparativo breve entre alternativas.  
+   - **Tecnologias Escolhidas:** Comparativo breve entre tecnologias alternativas, quais as diferenças entre elas.  
+
      *Exemplo:*  
      > GitHub Actions foi preferido ao Jenkins por sua integração nativa com o GitHub e menor overhead de manutenção.
    - **Decisões de Arquitetura:** Justificativas técnicas das escolhas feitas.  
