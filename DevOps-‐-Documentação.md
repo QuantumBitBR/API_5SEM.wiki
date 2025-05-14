@@ -44,13 +44,13 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 ---
 
 ### 2ºSeção: **Produto & Desenvolvimento**
-**Foco:** Regras do time e detalhes técnicos do produto.
+**Foco:** Regras do time e detalhes técnicos do produto, como padrões e fluxos de braches para que todo o projeto tenha um padrão e possa ser seguido e visualizado sem problemas por toda a equipe.
 
 ####  Páginas da seção:
 
 1. **Regras de Desenvolvimento**
-   - **Padrões de Código:** Convenções adotadas (ex: padrão de commits, nomenclaturas).
-   - **Fluxo de Branches:** Diagrama do fluxo de trabalho com **Mermaid**.
+   - **Padrões de Código:** Convenções adotadas por toda a equipe de desenvolvimento(ex: padrão de commits, nomenclaturas).
+   - **Fluxo de Branches:** Diagrama do fluxo de trabalho das branches com **Mermaid**, são exemplos de como uma equipe pode separar a branches e fazer suas atividades individuas e depois implementa-las ao projeto sem problemas.
      ```mermaid
      graph TD
          Dev -->|merge| Main
@@ -69,28 +69,26 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 
 ---
 
-### 3ºSeção: **Progressão das Entregas por Sprint**
-**Foco:** Acompanhamento do desenvolvimento por ciclo de sprint.
+### **3. Página Detalhadas para Sprints **  
+     
+     - **Descrição:** A pagina seria feita para todas a sprints sendo divididas entre elas e podendo ser acessadas e visualizadas pela equipe para poder ver um resumo de como ela foi, em questão de processo. Podendo também buscar dentro da pagina pelo nome da sprint e sendo levado direto para sua parte dentro da documentação.
 
-####  Formato das páginas por Sprint:
+#### **Template Padrão:**  
+```markdown
+   ## Sprint 8 - Migração para Kubernetes  
+     **Período:** 10/04 - 24/04  
+     **Objetivo:** Substituir deployment monolítico por clusters Kubernetes.  
 
-- **Entregas**
-  - Resumo da sprint.
-  - Lista de User Stories entregues.  
-    *Exemplo:*  
-    > US-01: Configuração do CI  
-    > US-02: Deploy automatizado com GitHub Actions
+     ### Entregas  
+     - **US-22:** Configuração do EKS [(#commit123)](link)  
+     - **US-23:** Autoscaling horizontal  
 
-- **Resultados**
-  - Imagens ou GIFs das funcionalidades implementadas.  
-    *Exemplo:*  
-    > Tela inicial do dashboard do sistema.
+     ### Burndown  
+     ![Burndown Sprint 8](link-para-imagem)  
 
-- **Burndown Chart**
-  - Imagem do gráfico (Jira/Excel).
-  - Análise da sprint.  
-    *Exemplo:*  
-    > Subestimamos a complexidade da US-03, causando atraso no planejamento.
+     ### Desafios  
+     - Problemas com persistent storage (resolvido com EBS)  
 
+``` 
 ---
 
