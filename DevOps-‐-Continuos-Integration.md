@@ -1,13 +1,40 @@
-# 1- Definição e objetivo do CI
-Entrega Contínua é uma prática em desenvolvimento de softwares que contribui para **identificar erros rapidamente**, desta forma permitindo que problemas sejam corrigido o mais rápido possível. Antes da automatização do processo, algumas **rotinas foram definidas com o time**, como manter uma branch main estável, limitando merges de pull requests apenas com a revisão de algum outro membro do time e também realizar **pulls diários** diminuindo a diferença entre as branchs remotas e as locais.
+1. Definição e objetivo do CI
 
-Neste projeto utilizamos o Github Actions como ferramenta, e para isso foram criados pipelines em arquivos YAML dentro dos repositórios do front-end, back-end e ETL.
+Entrega Contínua (Continuous Integration - CI) é uma prática de desenvolvimento de software que visa identificar e corrigir erros de forma rápida e contínua. Ela permite que problemas sejam detectados nas fases iniciais do desenvolvimento, reduzindo o tempo e o custo de correção.
 
-# 2- Definição de pipelines
-Foram definidos 4 pipelines para serem executados, sendo eles: **Build**, onde o código é complicado, **Unidade**, para execução dos testes unitários, **Integração**, onde são executados os testes de Integração e o **Deploy**, para automatizar o envio do código para produção.
+Antes da automação do processo, algumas rotinas foram definidas em conjunto com o time, como:
 
+- Manter a branch main estável;
+- Permitir merge de pull requests apenas após revisão de outro membro do time;
+- Realizar pulls diários para minimizar divergências entre branches remotas e locais.
 
+Neste projeto, utilizamos o GitHub Actions como ferramenta de integração contínua. Para isso, pipelines foram definidos em arquivos YAML, localizados nos repositórios do front-end, back-end e ETL.
+2. Definição dos pipelines
 
+Foram definidos quatro pipelines principais, cada um com um propósito específico:
 
+- Build – Responsável por compilar o código.
 
+- Unidade – Executa os testes unitários.
 
+- Integração – Executa os testes de integração.
+
+- Deploy – Automatiza o envio do código para o ambiente de produção.
+
+3. Regras dos workflows
+
+Os workflows foram configurados para seguir as seguintes regras:
+
+- Os jobs de testes (unitários e de integração) são executados em:
+
+  - Push para qualquer branch;
+
+  - Pull Requests direcionados para as branches main e sprint-atual.
+
+- O job de Build é executado em:
+
+  - Push e Pull Request para todas as branches.
+
+- O job de Deploy é executado apenas em:
+
+  - Pull Requests direcionados para a branch main, garantindo que todos os testes tenham sido aprovados antes da publicação.
