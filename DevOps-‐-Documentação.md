@@ -73,7 +73,7 @@ Esta seção será dedicada à documentação relacionada à implementação de 
      
 **Descrição:** A pagina seria feita para todas a sprints sendo divididas entre elas e podendo ser acessadas e visualizadas pela equipe para poder ver um resumo de como ela foi, em questão de processo. Podendo também buscar dentro da pagina pelo nome da sprint e sendo levado direto para sua parte dentro da documentação.
 
-#### **Template Padrão:**  
+#### **Template ilustrativo de como seria cada Sprint na pagina:**  
 ```markdown
    ## Sprint 8 - Migração para Kubernetes  
      **Período:** 10/04 - 24/04  
