@@ -8,7 +8,6 @@ A prática de DevOps adotada pela equipe visa integrar o desenvolvimento com ope
 
 Entre os principais conceitos utilizados estão:
 - **CI/CD (Integração Contínua e Entrega Contínua)** com GitHub Actions
-- **Infraestrutura como Código (IaC)** via scripts de automação e configuração de ambientes
 - **Ambientes containerizados** com Docker
 - **Pipelines independentes para cada repositório**, com deploy individualizado e isolado
 
@@ -84,7 +83,7 @@ O processo de deploy consiste em:
 
 ### Dimensões da máquina EC2
 
-- **Tipo atual**: `t3.medium` (2 vCPUs, 4 GiB RAM)
+- **Tipo atual**: `t3.medium` (2 vCPUs, 6 GiB RAM)
 - **Sistema**: Ubuntu 22.04 LTS
 
 #### Justificativa da escolha atual
