@@ -9,7 +9,7 @@ Antes da automação do processo, algumas rotinas foram definidas em conjunto co
 - Realizar `pulls diários` para minimizar divergências entre branches remotas e locais.
 
 
-# 2. Definição dos pipelines
+# 2. Construção das pipelines
 
 Neste projeto, utilizamos o GitHub Actions como ferramenta de integração contínua. Para a configuração da automatização do CI foram criados arquivos YAML dentro do diretório `Workflows` na pasta `.github`. Neste arquivo foram definidos quatro pipelines principais, cada um com um propósito específico:
 
@@ -41,4 +41,22 @@ Os workflows foram configurados para seguir as seguintes regras:
 
 # 4. Contribuições
 
-Para criação de novos Workflows ou manutenção dos atuais deve-se avaliar 
+Para a manutenção e evolução dos Workflows de CI/CD, as seguintes diretrizes devem ser seguidas por todos os membros do time:
+ 
+## 4.1. Boas práticas ao contribuir com os Workflows
+
+  - Sempre crie um Pull Request para alterações nos Workflows, e solicite revisão de pelo menos um membro do time com conhecimento em DevOps/CI.
+  - Use branches de teste para validar alterações nos pipelines antes de propor o merge para main ou sprint atual.
+
+## 4.2 Restrições e validações obrigatórias
+ - Alterações devem ser aprovadas pelo responsável pelo CI
+ - Use nomes claros e descritivos para jobs e steps
+
+## 4.3. Checklist antes do merge
+ - Verifique se os workflows foram executados com sucesso no próprio PR.
+
+ - Garanta que não há passos desnecessários ou duplicados.
+
+ - Peça revisão de outro membro da equipe.
+
+ - Atualize a documentação se novos workflows ou jobs foram criados.
