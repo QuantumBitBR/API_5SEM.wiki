@@ -18,7 +18,7 @@ O sistema Stratify foi idealizado com o objetivo de oferecer uma plataforma de a
 O processo inicia pelo levantamento dos **Requisitos Funcionais e Não Funcionais**, que descrevem as necessidades detalhadas do sistema. Estes requisitos são validados e priorizados pelo Product Owner para garantir foco nas funcionalidades de maior valor.
 
 ### 2. Conversão de Requisitos em Itens de Backlog  
-Com base nos requisitos priorizados, são elaboradas as **User Stories**, que passam a compor o **Product Backlog**. Cada User Story mantém vínculo direto com seu requisito de origem, garantindo rastreabilidade entre o que foi especificado e o que será desenvolvido.
+Com os requisitos já elaborados, realiza-se a vinculação direta entre cada **Requisito** e sua respectiva **User Story**, que por sua vez se desdobra em **Tasks**. Essa estrutura mantém a rastreabilidade completa, permitindo o acompanhamento do desenvolvimento desde a necessidade inicial até a implementação da funcionalidade.
 
 ### 3. Gestão no Jira  
 No Jira, cada User Story está vinculada aos seus respectivos requisitos, e as tarefas (tasks) derivadas são relacionadas às User Stories correspondentes, garantindo rastreabilidade clara e organizada, observada a partir de cada requisito.
