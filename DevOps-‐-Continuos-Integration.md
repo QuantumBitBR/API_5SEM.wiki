@@ -11,15 +11,22 @@ Antes da automação do processo, algumas rotinas foram definidas em conjunto co
 
 # 2. Construção das pipelines
 
-Neste projeto, utilizamos o GitHub Actions como ferramenta de integração contínua. Para a configuração da automatização do CI foram criados arquivos YAML dentro do diretório `Workflows` na pasta `.github`. Neste arquivo foram definidos quatro pipelines principais, cada um com um propósito específico:
+Neste projeto, utilizamos o GitHub Actions como ferramenta de integração contínua. Para a configuração da automatização do CI foram criados arquivos YAML dentro do diretório `Workflows` na pasta `.github`. Neste arquivo foram definidos sete pipelines principais, cada um com um propósito específico:
 
 - Build – Responsável por compilar o código.
+  - Backend
+  - Frontend
+  - ETL
 
 - Unidade – Executa os testes unitários.
+  - Backend
 
 - Integração – Executa os testes de integração.
+  - Backend
 
 - Deploy – Automatiza o envio do código para o ambiente de produção.
+  - Backend
+  - Frontend
 
 # 3. Regras dos workflows
 
