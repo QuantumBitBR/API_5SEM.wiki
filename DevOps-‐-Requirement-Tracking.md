@@ -59,3 +59,28 @@ Para realizar a conexão das entregas com os requisitos, será feita a ligação
 
 ### Observação
 Detalhes técnicos sobre tipos de commit e padrões estão disponíveis no documento *"Regras de desenvolvimento"*.
+
+
+Pre-commit
+
+O pre-commit é uma ferramenta configurada para executar hooks automáticos antes que um commit seja efetuado. Ela é fundamental para reforçar a qualidade e a consistência do código desde o início do processo de versionamento.
+
+Esses hooks incluem:
+
+    Correção automática de formatação (ex: prettier, black);
+
+    Verificação de padrões e erros comuns (eslint, flake8);
+
+    Prevenção de commits com falhas de estilo, espaços em branco desnecessários ou código não padronizado.
+
+Principais benefícios:
+
+    Redução de erros triviais antes mesmo de subir o código;
+
+    Padronização entre todos os membros da equipe;
+
+    Agilidade nas revisões de código;
+
+    Adoção de boas práticas de forma automatizada e constante.
+
+Essa prática complementa o uso do Jira e do GitHub, fortalecendo a rastreabilidade e o controle de qualidade do projeto.
