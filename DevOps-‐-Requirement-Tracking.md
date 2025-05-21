@@ -12,7 +12,7 @@ O sistema Stratify foi idealizado com o objetivo de oferecer uma plataforma de a
 
 ---
 
-## 4. Rastreabilidade de Requisitos e Ferramentas
+## 3. Rastreabilidade de Requisitos e Ferramentas
 
 ### 1. Levantamento e Priorização de Requisitos  
 O processo inicia pelo levantamento dos **Requisitos Funcionais e Não Funcionais**, que descrevem as necessidades detalhadas do sistema. Estes requisitos são validados e priorizados pelo Product Owner para garantir foco nas funcionalidades de maior valor.
@@ -32,7 +32,7 @@ Este processo assegura o acompanhamento desde o requisito até a entrega do cód
 
 ---
 
-## 3. Rastreabilidade de Commits e Requisitos
+## 4. Rastreabilidade de Commits e Requisitos
 
 ### Objetivo
 Estabelecer a ligação clara entre alterações de código e requisitos do sistema, garantindo rastreabilidade desde a implementação até a origem no Jira.
