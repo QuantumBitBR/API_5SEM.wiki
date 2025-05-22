@@ -3,16 +3,11 @@
 ---
 
 ## 1. Introdução
-Este documento tem como objetivo apresentar a rastreabilidade dos requisitos funcionais e não funcionais do sistema Stratify. O processo de rastreabilidade visa garantir que todos os requisitos levantados durante a fase de levantamento foram devidamente compreendidos, documentados e implementados conforme esperado.
+Este documento tem como objetivo apresentar o processo de rastreabilidade de requisitos no desenvolvimento do produto Stratify. A rastreabilidade garante que cada requisito funcional e não funcional seja acompanhado desde sua definição até a sua implementação, assegurando alinhamento entre as necessidades identificadas, o planejamento e as entregas realizadas.
 
 ---
 
-## 2. Objetivo do Sistema
-O sistema Stratify foi idealizado com o objetivo de oferecer uma plataforma de apoio à gestão de projetos, integrando-se ao Taiga e permitindo a visualização de indicadores essenciais para o acompanhamento do fluxo de trabalho. O sistema conta com níveis de acesso diferenciados (operadores, gestores e administradores) e será acompanhado de uma API para integração com outras ferramentas de gestão.
-
----
-
-## 3. Rastreabilidade de Requisitos e Ferramentas
+## 2. Rastreabilidade de Requisitos e Ferramentas
 
 ### 1. Levantamento e Priorização de Requisitos  
 O processo inicia pelo levantamento dos **Requisitos Funcionais e Não Funcionais**, que descrevem as necessidades detalhadas do sistema. Estes requisitos são validados e priorizados pelo Product Owner para garantir foco nas funcionalidades de maior valor.
@@ -32,45 +27,26 @@ Este processo assegura o acompanhamento desde o requisito até a entrega do cód
 
 ---
 
-## 4. Rastreabilidade de Commits e Requisitos
+## 3. Rastreabilidade Automatizada com Pre-commit
 
-### Objetivo
-Estabelecer a ligação clara entre alterações de código e requisitos do sistema, garantindo rastreabilidade desde a implementação até a origem no Jira.
+A rastreabilidade no Stratify é garantida pela integração entre Jira e GitHub, com commits e branches vinculados aos IDs das tarefas (ex: `SCRUM-23-fix: corrige validação de formulário`). Isso permite acompanhar cada entrega desde o requisito até o código-fonte.
 
-Para realizar a conexão das entregas com os requisitos, será feita a ligação da ferramenta Git com o Jira, garantindo assim a transparência e confirmação do que será desenvolvido. Esta conexão é realizada através da mensagem do commit, definindo assim uma atenção e observação rígida nos commits a serem realizados.
+Para reforçar esse controle, utilizamos o **pre-commit**, uma ferramenta que executa verificações automáticas antes de um commit ser realizado.
 
-### Contexto
-- Cada commit deve referenciar a tarefa correspondente no Jira.  
-- Essa vinculação permite:
-  - Auditoria de mudanças.
-  - Visibilidade do progresso real.
-  - Alinhamento entre código e requisitos.
+### Funções do Pre-commit
 
-### Formato Básico
-`<ID_JIRA>-<tipo>: <descrição>`
+- Garante o padrão das mensagens de commit com ID do Jira.
+- Aplica formatações automáticas (ex: Prettier, Black).
+- Impede commits com erros ou fora do padrão.
+
+### Exemplo de uso
+
+Ao tentar commitar com uma mensagem fora do padrão, como `ajuste no layout`, o `pre-commit` bloqueia a ação e orienta o desenvolvedor a utilizar o formato correto, por exemplo:  
+`SCRUM-17-style(button): ajusta alinhamento do botão`.
 
 ### Benefícios
-1. **Rastreamento**: Liga código às demandas de negócio.  
-2. **Transparência**: Mostra o que foi implementado e por quê.  
-3. **Eficiência**: Facilita identificação de impactos.
 
-### Exemplo
-`SCRUM-23-fix: corrige validação de formulário` → Vinculado à tarefa SCRUM-23 no Jira.
+- **Padronização** e redução de falhas humanas.
+- **Agilidade** nas revisões e entregas mais alinhadas.
 
-### Observação
-Detalhes técnicos sobre tipos de commit e padrões estão disponíveis no documento *"Regras de desenvolvimento"*.
-
-## 5. Ferramentas de Apoio
-
-### 5.1 Pre-commit
-**Função**: Executa hooks automáticos pré-commit  
-
-**Funcionalidades**:  
-- Correção automática de formatação (prettier, black)  
-- Prevenção de commits com falhas  
-
-**Benefícios**:  
-- Redução de erros triviais  
-- Padronização automática  
-- Agilidade em revisões  
-- Adoção de boas práticas  
+Com isso, unimos boas práticas de versionamento com automação, garantindo que todo o processo de desenvolvimento esteja conectado às demandas reais do projeto.
