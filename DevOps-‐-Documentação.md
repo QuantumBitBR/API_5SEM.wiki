@@ -71,7 +71,9 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 
 ### 3º Seção Página Detalhadas para Sprints 
      
-**Descrição:** A pagina seria feita para todas a sprints sendo divididas entre elas e podendo ser acessadas e visualizadas pela equipe para poder ver um resumo de como ela foi, em questão de processo. Podendo também buscar dentro da pagina pelo nome da sprint e sendo levado direto para sua parte dentro da documentação.
+**Descrição:** Esta seção tem como objetivo documentar as sprints que representaram marcos significativos(versões do projeto) ou que contiveram entregas cruciais para o projeto. O foco é apresentar um resumo claro dos resultados mais impactantes e dos desafios superados em momentos estratégicos.
+
+A página principal no GitWiki será um catálogo dessas sprints importantes, utilizando âncoras internas para os detalhes, mantendo tudo em uma única página, mas com foco no que realmente importa.
 
 #### **Template ilustrativo de como seria cada Sprint na pagina:**  
 ```markdown
