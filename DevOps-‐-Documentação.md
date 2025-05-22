@@ -77,6 +77,13 @@ A página principal no GitWiki será um catálogo dessas sprints importantes, ut
 
 #### **Template ilustrativo de como seria cada Sprint na pagina:**  
 ```markdown
+   
+| Marco/Sprint                           | Período       | Objetivo Principal                      | Entregas Chave (Principais)  |
+| -------------------------------------- | ------------- | --------------------------------------- | ---------------------------- |
+| [Sprint 8 - Kubernetes]     (#sprint8) | 01/04 - 15/04 | Lançamento do Produto Mínimo Viável     | US-05 (Funcionalidade Principal X), US-06(Integração Y) |
+
+
+   <a id="sprint8"><a>
    ## Sprint 8 - Migração para Kubernetes  
      **Período:** 10/04 - 24/04  
      **Objetivo:** Substituir deployment monolítico por clusters Kubernetes.  
