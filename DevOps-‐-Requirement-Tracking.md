@@ -29,7 +29,7 @@ Este processo assegura o acompanhamento desde o requisito até a entrega do cód
 
 ## 3. Rastreabilidade Automatizada com Pre-commit
 
-A rastreabilidade no Stratify é garantida pela integração entre Jira e GitHub, com commits e branches vinculados aos IDs das tarefas (ex: `SCRUM-23-fix: corrige validação de formulário`). Isso permite acompanhar cada entrega desde o requisito até o código-fonte.
+A rastreabilidade no Stratify é garantida pela integração entre Jira e GitHub, com commits e branches vinculados aos IDs das tarefas (ex: `SCRUM-23-fix(form): fix form validation`). Isso permite acompanhar cada entrega desde o requisito até o código-fonte.
 
 Para reforçar esse controle, utilizamos o **pre-commit**, uma ferramenta que executa verificações automáticas antes de um commit ser realizado.
 
@@ -41,8 +41,8 @@ Para reforçar esse controle, utilizamos o **pre-commit**, uma ferramenta que ex
 
 ### Exemplo de uso
 
-Ao tentar commitar com uma mensagem fora do padrão, como `ajuste no layout`, o `pre-commit` bloqueia a ação e orienta o desenvolvedor a utilizar o formato correto, por exemplo:  
-`SCRUM-17-style(button): ajusta alinhamento do botão`.
+Ao tentar commitar com uma mensagem fora do padrão, como `layout fix`, o `pre-commit` bloqueia a ação e orienta o desenvolvedor a utilizar o formato correto, por exemplo:  
+`SCRUM-17-style(button): changed button alignment`.
 
 ### Benefícios
 
