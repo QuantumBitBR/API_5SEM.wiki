@@ -35,7 +35,7 @@ Escolha
   - Testes unitários
   - Deploy
 
-# 3. Regras dos workflows
+## 2.3. Regras dos workflows
 
 Os workflows foram configurados para seguir as seguintes regras:
 
@@ -53,20 +53,20 @@ Os workflows foram configurados para seguir as seguintes regras:
 
   - Pull Requests direcionados para a branch main, garantindo que todos os testes tenham sido aprovados antes da publicação.
 
-# 4. Contribuições
+# 3. Contribuições
 
 Para a manutenção e evolução dos Workflows de CI/CD, as seguintes diretrizes devem ser seguidas por todos os membros do time:
  
-## 4.1. Boas práticas ao contribuir com os Workflows
+## 3.1. Boas práticas ao contribuir com os Workflows
 
   - Sempre crie um Pull Request para alterações nos Workflows, e solicite revisão de pelo menos um membro do time com conhecimento em DevOps/CI.
   - Use branches de teste para validar alterações nos pipelines antes de propor o merge para main ou sprint atual.
 
-## 4.2 Restrições e validações obrigatórias
+## 3.2 Restrições e validações obrigatórias
  - Alterações devem ser aprovadas pelo responsável pelo CI
  - Use nomes claros e descritivos para jobs e steps
 
-## 4.3. Checklist antes do merge
+## 3.3. Checklist antes do merge
  - Verifique se os workflows foram executados com sucesso no próprio PR.
 
  - Garanta que não há passos desnecessários ou duplicados.
