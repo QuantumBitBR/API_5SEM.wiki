@@ -21,17 +21,19 @@ Definição de cada tipo de job implementado.
 - Build – Responsável por compilar o código.
 
 ## 2.2 Distribuição dos Jobs
-Escolha
 - Repositório Frontend
   - Build
+  - Testes de integração
   - Deploy
 
 - Repositório Backend
   - Build
+  - Testes de integração
   - Testes unitários
   - Deploy
 
 - Repositório ETL
+  - Testes de integração
   - Testes unitários
   - Deploy
 
