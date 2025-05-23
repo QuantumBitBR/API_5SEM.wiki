@@ -91,7 +91,6 @@ A página principal no GitWiki será um catálogo dessas entregas durante esse p
 | [Sprint 3 - MVP do Módulo X](#sprint3) | 01/04 - 15/04 | Lançamento do Produto Mínimo Viável(MVP)| US-02 (Funcionalidade X), US-02(Integração Y)     |
 | [Sprint 8 - Kubernetes](#sprint8)      | 01/04 - 15/04 | Lançamento do Produto Mínimo Viável     | US-05 (Funcionalidade X), US-06(Integração Y)     |
 
-
   <a id="sprint3"></a>
     ## Sprint 3 - Lançamento do MVP do Módulo X
 
@@ -113,8 +112,9 @@ A página principal no GitWiki será um catálogo dessas entregas durante esse p
 ---
 
 
-  <a id="sprint8"><a>
-   ## Sprint 8 - Migração para Kubernetes  
+  <a id="sprint8"></a>
+    ## Sprint 8 - Migração para Kubernetes  
+
      **Período:** 10/04 - 24/04  
      **Objetivo:** Substituir deployment monolítico por clusters Kubernetes.  
 
