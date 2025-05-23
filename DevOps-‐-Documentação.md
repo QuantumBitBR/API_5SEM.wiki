@@ -70,21 +70,44 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 
 ---
 
-### 3º Seção Página Detalhadas para Sprints 
+### 3º Seção Página Detalhadas para Entregas
      
-**Descrição:** Esta seção tem como objetivo documentar as sprints que representaram marcos significativos(versões do projeto) ou que contiveram entregas cruciais para o projeto. O foco é apresentar um resumo claro dos resultados mais impactantes e dos desafios superados em momentos estratégicos.
+**Descrição:** Esta seção tem como objetivo documentar as entregas que representaram marcos significativos(versões do projeto) ou que são entregas cruciais para o projeto. O foco é apresentar um resumo claro dos resultados mais impactantes e dos desafios superados em momentos estratégicos. Podendo ser dividida cada pagina de entregas sendo um período do projeto como semestral, trimestral ou mensal.
 
-A página principal no GitWiki será um catálogo dessas sprints importantes, utilizando âncoras internas para os detalhes, mantendo tudo em uma única página, mas com foco no que realmente importa.
+A página principal no GitWiki será um catálogo dessas entregas durante esse período escolhido pela equipe, utilizando âncoras internas para os detalhes, mantendo tudo em uma única página, mas com foco no que realmente importa.
 
-#### **Template ilustrativo de como seria cada Sprint na pagina:**  
+#### **Template ilustrativo de como seria cada pagina de entregas:**  
 ```markdown
    
-| Marco/Sprint                           | Período       | Objetivo Principal                      | Entregas Chave (Principais)  |
-| -------------------------------------- | ------------- | --------------------------------------- | ---------------------------- |
-| [Sprint 8 - Kubernetes]     (#sprint8) | 01/04 - 15/04 | Lançamento do Produto Mínimo Viável     | US-05 (Funcionalidade Principal X), US-06(Integração Y) |
+ - 1º Semestre de 2025
+| Marco/Sprint                           | Período       | Objetivo Principal                      | Entregas Chave (Principais)                       |
+| -------------------------------------- | ------------- | --------------------------------------- | ------------------------------------------------- |
+| [Sprint 3 - MVP do Módulo X](#sprint3) | 01/04 - 15/04 | Lançamento do Produto Mínimo Viável(MVP)| US-02 (Funcionalidade X), US-02(Integração Y)     |
+| [Sprint 8 - Kubernetes](#sprint8)      | 01/04 - 15/04 | Lançamento do Produto Mínimo Viável     | US-05 (Funcionalidade X), US-06(Integração Y)     |
 
 
-   <a id="sprint8"><a>
+  <a id="sprint3"></a>
+    ## Sprint 3 - Lançamento do MVP do Módulo X
+
+    **Período:** 01/04 - 15/04
+    **Objetivo:** Lançamento do Produto Mínimo Viável (MVP) do Módulo X para testes iniciais com usuários.
+
+    ### Entregas Chave
+    - **US-05:** Implementação da funcionalidade principal do Módulo X [(#commit123)](link_para_commit_ou_PR)
+    - **US-06:** Integração com o serviço de autenticação Y [(#commit456)](link_para_commit_ou_PR)
+    - **Bugfix:** Resolução de problemas críticos de cadastro de usuário.
+
+    ### Burndown
+        ![Burndown Sprint 3](link-para-imagem-burndown-sprint-3)
+
+    ### Desafios e Soluções
+        - **Desafio:** Atraso na entrega de uma API externa essencial para a funcionalidade principal.
+        - **Solução:** Implementamos um *mock* da API para permitir o desenvolvimento paralelo e garantir o progresso da sprint.
+
+---
+
+
+  <a id="sprint8"><a>
    ## Sprint 8 - Migração para Kubernetes  
      **Período:** 10/04 - 24/04  
      **Objetivo:** Substituir deployment monolítico por clusters Kubernetes.  
