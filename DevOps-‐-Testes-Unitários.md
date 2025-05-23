@@ -65,7 +65,6 @@ Assert | Verificar se o comportamento esperado ocorreu
 
 <hr>
 <h3>Exemplo Prático</h3>
-<p>Testando o método <code inline="">enviarEmailSenhaResetada</code> da classe <code inline="">EmailService</code>:</p>
 <pre><code class="language-java">package com.quantum.stratify.services;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -137,19 +136,8 @@ class EmailServiceTest {
 </ul>
 <hr>
 <h3>Checklist de Qualidade para Testes Unitários</h3>
-<ul class="contains-task-list">
-<li class="task-list-item">
-<p><input type="checkbox" checked="" disabled=""> Service testado isoladamente</p>
-</li>
-<li class="task-list-item">
-<p><input type="checkbox" checked="" disabled=""> Mocks utilizados corretamente</p>
-</li>
-<li class="task-list-item">
-<p><input type="checkbox" checked="" disabled=""> Nome dos métodos de teste descritivo</p>
-</li>
-<li class="task-list-item">
-<p><input type="checkbox" checked="" disabled=""> Código de teste limpo e organizado</p>
-</li>
+<ul>
+<li></li>
 </ul>
 <hr>
 <h2>Diagrama de Fluxo de um Teste Unitário</h2>
@@ -194,112 +182,137 @@ class EmailServiceTest {
 </ul>
 <hr>
 <h2>Observação Importante</h2>
-<p>Para regras de negócio mais complexas, crie <strong>um teste para cada cenário relevante</strong>, assegurando cobertura ampla dos comportamentos possíveis. Caso exija dúvidas sobre a criação de cenários relavantes, consultar o PO.</p>
+<p>Para regras de negócio mais complexas, crie <strong>um teste para cada cenário relevante</strong>, assegurando cobertura ampla dos comportamentos possíveis. Caso exija dúvidas sobre a criação de cenários relevantes, consultar o PO.</p>
 <hr>
-<h2>Testes Unitários no Frontend (Vue)</h2>
-<h3>🌟 Objetivo</h3>
-<p>Testar <strong>unidades de código do frontend</strong> responsáveis por enviar dados ao backend, garantindo que:</p>
+<h1>Testes Unitários no Frontend com Vitest</h1>
+<h2>🔍 Por que executar esses testes?</h2>
 <ul>
 <li>
-<p>Os endpoints corretos sejam chamados</p>
+<p>As requisições aos serviços de backend sejam chamadas corretamente</p>
 </li>
 <li>
-<p>Os parâmetros estejam completos e com formato adequado</p>
+<p>Os parâmetros enviados estão completos e no formato esperado</p>
 </li>
 <li>
-<p>A lógica de envio seja validada isoladamente, <strong>sem dependência do backend</strong></p>
+<p>A lógica de cada serviço esteja funcionando de forma isolada e previsível</p>
+</li>
+<li>
+<p>Refatorar com segurança, sem medo de quebrar a integração frontend-backend</p>
 </li>
 </ul>
-<hr>
-<h3>🛠️ Stack de Testes Utilizada</h3>
+<h2>🛠️ Tecnologias Utilizadas</h2>
 <ul>
 <li>
-<p><strong>Vitest</strong> – Framework de testes unitários</p>
+<p>Vitest</p>
 </li>
 <li>
-<p><strong>Vue Test Utils</strong> – Montagem de componentes Vue <em>(opcional)</em></p>
-</li>
-<li>
-<p><strong>vi.mock()</strong> – Mock de dependências como Axios</p>
-</li>
-<li>
-<p><strong>Axios</strong> – Usado via <code inline="">apiConfig.ts</code> nos serviços</p>
+<p>vi.mock()</p>
 </li>
 </ul>
-<hr>
-<h3>📁 Estrutura Esperada</h3>
+<h2>📁 Estrutura de Pastas Recomendadas</h2>
 <pre><code>src/
 ├── services/
-│   └── exportService.ts
+│   ├── AverageTimeService.ts
+│   └── StatusService.ts
+
 tests/
 └── services/
-    └── exportService.spec.ts
+    ├── AverageTimeService.spec.ts
+    └── StatusService.spec.ts
 </code></pre>
-<hr>
-<h3>🔪 Exemplo Prático: Teste de envio de exportação</h3>
-<pre><code class="language-ts">import { exportCsvData } from '@/services/exportService'
+<h2>🔪 Exemplos de Testes com Vitest</h2>
+<h3><code inline="">AverageTimeService.spec.ts</code></h3>
+<pre><code class="language-ts">import { describe, it, expect, vi, beforeEach } from 'vitest'
+import AverageTimeService from '@/services/AverageTimeService'
 import { api } from '@/services/apiConfig'
 
 vi.mock('@/services/apiConfig', () =&gt; ({
-  api: {
-    get: vi.fn()
-  }
+  api: { get: vi.fn() }
 }))
 
-describe('exportService', () =&gt; {
-  it('envia os parâmetros corretos na exportação de CSV', async () =&gt; {
-    await exportCsvData('status', 1, 42)
+describe('AverageTimeService', () =&gt; {
+  beforeEach(() =&gt; { vi.clearAllMocks() })
 
-    expect(api.get).toHaveBeenCalledWith('/exportar-csv', {
-      params: {
-        exportType: 'status',
-        projetoId: 1,
-        usuarioId: 42
-      }
+  it('deve buscar tempo médio com os parâmetros corretos', async () =&gt; {
+    (api.get as any).mockResolvedValue({ data: { tempoMedio: 4.5 } })
+
+    const result = await AverageTimeService.getAverageTime(1, 2)
+
+    expect(api.get).toHaveBeenCalledWith('/fatoeficiencia/tempo-medio', {
+      params: { projetoId: 1, usuarioId: 2 }
     })
+    expect(result.tempoMedio).toBe(4.5)
   })
 })
 </code></pre>
-<hr>
-<h3>📌 Regras Gerais para Testes de Envio de Dados</h3>
+<h3><code inline="">StatusService.spec.ts</code></h3>
+<pre><code class="language-ts">import { describe, it, expect, vi, beforeEach } from 'vitest'
+import StatusService from '@/services/StatusService'
+import { api } from '@/services/apiConfig'
+
+vi.mock('@/services/apiConfig', () =&gt; ({
+  api: { get: vi.fn() }
+}))
+
+describe('StatusService', () =&gt; {
+  beforeEach(() =&gt; { vi.clearAllMocks() })
+
+  it('deve buscar percentual por status com projeto e usuário', async () =&gt; {
+    const mockData = [{ nomeStatus: 'Em Andamento', percentual: 70 }]
+    ;(api.get as any).mockResolvedValue({ data: mockData })
+
+    const result = await StatusService.quantityPerStatus(10, 20)
+
+    expect(api.get).toHaveBeenCalledWith('/userStory/percentual-por-status', {
+      params: { projetoId: 10, usuarioId: 20 }
+    })
+    expect(result).toEqual(mockData)
+  })
+})
+</code></pre>
+<h2>⚖️ Como configurar o projeto para usar o Vitest</h2>
+<h3>1. Instale as dependências:</h3>
+<pre><code class="language-bash">npm install -D vitest @vitest/ui
+</code></pre>
+<h3>2. Configure o <code inline="">vite.config.ts</code>:</h3>
+<pre><code class="language-ts">import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig({
+  plugins: [vue()],
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    coverage: {
+      reporter: ['text', 'json', 'html']
+    }
+  }
+})
+</code></pre>
+<h3>3. Adicione os scripts no <code inline="">package.json</code>:</h3>
+<pre><code class="language-json">"scripts": {
+  "test": "vitest",
+  "test:ui": "vitest --ui"
+}
+</code></pre>
+<h3>4. Rode os testes:</h3>
+<pre><code class="language-bash">npm run test
+</code></pre>
+<p>Ou com interface visual:</p>
+<pre><code class="language-bash">npm run test:ui
+</code></pre>
+<h2>✅ Checklist para Desenvolvedores</h2>
+<ul>
+<li></li>
+</ul>
+<h2>❓ Em caso de dúvidas</h2>
 <ul>
 <li>
-<p>✅ Mockar <code inline="">api.get</code>, <code inline="">api.post</code>, etc.</p>
+<p>Consulte os arquivos de teste existentes em <code inline="">/tests/services</code></p>
 </li>
 <li>
-<p>✅ Validar os parâmetros da requisição (query ou body)</p>
-</li>
-<li>
-<p>✅ Focar somente na unidade de envio (sem backend real ou renderização)</p>
-</li>
-<li>
-<p>✅ Garantir que o frontend construa corretamente a requisição</p>
-</li>
-</ul>
-<hr>
-<h3>✅ Checklist de Qualidade</h3>
-<ul class="contains-task-list">
-<li class="task-list-item">
-<p><input type="checkbox" checked="" disabled=""> Serviço testado de forma isolada</p>
-</li>
-<li class="task-list-item">
-<p><input type="checkbox" checked="" disabled=""> Endpoint e parâmetros validados</p>
-</li>
-<li class="task-list-item">
-<p><input type="checkbox" checked="" disabled=""> Uso de <code inline="">vi.mock()</code> para simular Axios</p>
-</li>
-<li class="task-list-item">
-<p><input type="checkbox" checked="" disabled=""> Código de teste limpo, descritivo e direto</p>
-</li>
-</ul>
-<hr>
-<h2>Em caso de dúvidas</h2>
-<ul>
-<li>
-<p>Consulte exemplos de testes no repositório.</p>
+<p>Fale com o Tech Lead do frontend para revisão de estrutura</p>
 </li>
 </ul></body></html><!--EndFragment-->
 </body>
 </html>
-
-
