@@ -155,6 +155,86 @@ Para regras de negócio mais complexas, crie **um teste para cada cenário relev
 
 ---
 
+## Testes Unitários no Frontend (Vue)
+
+### 🎯 Objetivo
+
+Testar **unidades de código do frontend** responsáveis por enviar dados ao backend, garantindo que:
+
+- Os endpoints corretos sejam chamados
+- Os parâmetros estejam completos e com formato adequado
+- A lógica de envio seja validada isoladamente, **sem dependência do backend**
+
+---
+
+### 🧰 Stack de Testes Utilizada
+
+- **Vitest** – Framework de testes unitários
+- **Vue Test Utils** – Montagem de componentes Vue *(opcional)*
+- **vi.mock()** – Mock de dependências como Axios
+- **Axios** – Usado via `apiConfig.ts` nos serviços
+
+---
+
+### 📁 Estrutura Esperada
+
+src/
+├── services/
+│ └── exportService.ts
+tests/
+└── services/
+└── exportService.spec.ts
+
+yaml
+Copiar
+Editar
+
+---
+
+### 🧪 Exemplo Prático: Teste de envio de exportação
+
+```ts
+import { exportCsvData } from '@/services/exportService'
+import { api } from '@/services/apiConfig'
+
+vi.mock('@/services/apiConfig', () => ({
+  api: {
+    get: vi.fn()
+  }
+}))
+
+describe('exportService', () => {
+  it('envia os parâmetros corretos na exportação de CSV', async () => {
+    await exportCsvData('status', 1, 42)
+
+    expect(api.get).toHaveBeenCalledWith('/exportar-csv', {
+      params: {
+        exportType: 'status',
+        projetoId: 1,
+        usuarioId: 42
+      }
+    })
+  })
+})
+📌 Regras Gerais para Testes de Envio de Dados
+✅ Mockar api.get, api.post, etc.
+
+✅ Validar os parâmetros da requisição (query ou body)
+
+✅ Focar somente na unidade de envio (sem backend real ou renderização)
+
+✅ Garantir que o frontend construa corretamente a requisição
+
+✅ Checklist de Qualidade
+ Serviço testado de forma isolada
+
+ Endpoint e parâmetros validados
+
+ Uso de vi.mock() para simular Axios
+
+ Código de teste limpo, descritivo e direto
+
+---
 ## Em caso de dúvidas
 - Consulte exemplos de testes no repositório.
 ---
