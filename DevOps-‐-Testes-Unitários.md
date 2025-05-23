@@ -301,10 +301,6 @@ export default defineConfig({
 <p>Ou com interface visual:</p>
 <pre><code class="language-bash">npm run test:ui
 </code></pre>
-<h2>✅ Checklist para Desenvolvedores</h2>
-<ul>
-<li></li>
-</ul>
 <h2>❓ Em caso de dúvidas</h2>
 <ul>
 <li>
