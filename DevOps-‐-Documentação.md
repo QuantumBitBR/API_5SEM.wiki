@@ -88,8 +88,8 @@ A página principal no GitWiki será um catálogo dessas entregas durante esse p
  - 1º Semestre de 2025
 | Marco/Sprint                           | Período       | Objetivo Principal                      | Entregas Chave (Principais)                       |
 | -------------------------------------- | ------------- | --------------------------------------- | ------------------------------------------------- |
-| [Sprint 3 - MVP do Módulo X](#sprint3) | 01/04 - 15/04 | Lançamento do Produto Mínimo Viável(MVP)| US-02 (Funcionalidade X), US-02(Integração Y)     |
-| [Sprint 8 - Kubernetes](#sprint8)      | 01/04 - 15/04 | Lançamento do Produto Mínimo Viável     | US-05 (Funcionalidade X), US-06(Integração Y)     |
+| [Sprint 3 - MVP do Módulo X](#sprint3) | 01/04 - 15/04 | Lançamento do Produto Mínimo Viável(MVP)| US-02 (Funcionalidade X), US-02(Integração Y)     
+| [Sprint 8 - Kubernetes](#sprint8)      | 01/04 - 15/04 | Lançamento do Produto Mínimo Viável     | US-05 (Funcionalidade X), US-06(Integração Y)     
 
   <a id="sprint3"></a>
     ## Sprint 3 - Lançamento do MVP do Módulo X
