@@ -297,7 +297,8 @@ export default defineConfig({
 </code></pre>
 <h3>4. Rode os testes:</h3>
 <pre><code class="language-bash">npm run test
-<h2>❓ Em caso de dúvidas</h2>
+npm install -D vitest @vitest/ui @vitejs/plugin-vue
+npm install -D @vitest/coverage-v8
 <ul>
 
 
