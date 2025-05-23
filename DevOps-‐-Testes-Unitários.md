@@ -299,12 +299,5 @@ export default defineConfig({
 <pre><code class="language-bash">npm run test
 <h2>❓ Em caso de dúvidas</h2>
 <ul>
-<li>
-<p>Consulte os arquivos de teste existentes em <code inline="">/tests/services</code></p>
-</li>
-<li>
-<p>Fale com o Tech Lead do frontend para revisão de estrutura</p>
-</li>
-</ul></body></html><!--EndFragment-->
-</body>
-</html>
+
+
