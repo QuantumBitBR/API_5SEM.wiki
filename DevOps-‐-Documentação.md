@@ -4,13 +4,13 @@
 
 Este documento define o **padrão de documentação** utilizado pela **Equipe QuantumBitBR** no **GitHub Wiki**, com o objetivo de garantir **consistência**, **clareza** e **facilidade de manutenção**.
 
-A documentação do projeto será feita no **GitWiki** descrevendo todo o processo do produto, divido em paginas dentro da **GitWiki**. Cada página do Wiki será focada em um tópico específico, conforme descrito nas próximas seções do documento.
+A documentação do projeto será feita no **GitWiki** descrevendo todo o processo de desenvolvimento do produto usando o SCRUM, divido em paginas dentro da **GitWiki**. Cada página do Wiki será focada em um tópico específico, conforme descrito nas próximas seções do documento.
 
 A documentação abrange todo o ciclo do projeto: o que será feito, como será feito, quais tecnologias e processos serão utilizados. 
 
- - **[1º Seção](#secao1)**
- - **[2º Seção](#secao2)**
- - **[3º Seção](#secao3)**
+ - **[1º Seção - DevOps](#secao1)**
+ - **[2º Seção - Produto e Desenvolvimento](#secao2)**
+ - **[3º Seção - Entregas do Produto](#secao3)**
 
 ---
 
@@ -76,7 +76,7 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 ---
 
 <a id="secao3"></a>
-### 3º Seção Página Detalhadas para Entregas
+### 3º Seção Entregas do Produto
      
 **Descrição:** Esta seção tem como objetivo documentar as entregas que representaram marcos significativos(versões do projeto) ou que são entregas cruciais para o projeto. O foco é apresentar um resumo claro dos resultados mais impactantes e dos desafios superados em momentos estratégicos. Podendo ser dividida cada pagina de entregas sendo um período do projeto como semestral, trimestral ou mensal.
 
