@@ -8,9 +8,9 @@ A documentação do projeto será feita no **GitWiki** descrevendo todo o proces
 
 A documentação abrange todo o ciclo do projeto: o que será feito, como será feito, quais tecnologias e processos serão utilizados. 
 
- - [1º Seção](#idsecao1)
- - [2º Seção](#idsecao2)
- - [3º Seção](#idsecao3)
+ - [1º Seção](#secao1)
+ - [2º Seção](#secao2)
+ - [3º Seção](#secao3)
 
 ---
 
