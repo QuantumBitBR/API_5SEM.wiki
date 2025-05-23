@@ -98,7 +98,7 @@ A página principal no GitWiki será um catálogo dessas entregas durante esse p
     **Período:** 01/04 - 15/04
     **Objetivo:** Lançamento do Produto Mínimo Viável (MVP) do Módulo X para testes iniciais com usuários.
 
-    ### Entregas Chave
+    ### Entregas
     - **US-05:** Implementação da funcionalidade principal do Módulo X [(#commit123)](link_para_commit_ou_PR)
     - **US-06:** Integração com o serviço de autenticação Y [(#commit456)](link_para_commit_ou_PR)
     - **Bugfix:** Resolução de problemas críticos de cadastro de usuário.
