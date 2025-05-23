@@ -8,6 +8,10 @@ A documentação do projeto será feita no **GitWiki** descrevendo todo o proces
 
 A documentação abrange todo o ciclo do projeto: o que será feito, como será feito, quais tecnologias e processos serão utilizados. 
 
+ - [1º Seção](#idsecao1)
+ - [2º Seção](#idsecao2)
+ - [3º Seção](#idsecao3)
+
 ---
 
 ## Estrutura Geral
@@ -44,6 +48,7 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 
 ---
 
+<a id="secao2"></a>
 ### 2º Seção: **Produto & Desenvolvimento**
 **Foco:** Regras do time e detalhes técnicos do produto, como padrões e fluxos de braches para que todo o projeto tenha um padrão e possa ser seguido e visualizado sem problemas por toda a equipe.
 
