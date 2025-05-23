@@ -75,6 +75,7 @@ Esta seção será dedicada à documentação relacionada à implementação de 
 
 ---
 
+<a id="secao3"></a>
 ### 3º Seção Página Detalhadas para Entregas
      
 **Descrição:** Esta seção tem como objetivo documentar as entregas que representaram marcos significativos(versões do projeto) ou que são entregas cruciais para o projeto. O foco é apresentar um resumo claro dos resultados mais impactantes e dos desafios superados em momentos estratégicos. Podendo ser dividida cada pagina de entregas sendo um período do projeto como semestral, trimestral ou mensal.
