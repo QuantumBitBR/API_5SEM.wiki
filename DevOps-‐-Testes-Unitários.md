@@ -297,10 +297,6 @@ export default defineConfig({
 </code></pre>
 <h3>4. Rode os testes:</h3>
 <pre><code class="language-bash">npm run test
-</code></pre>
-<p>Ou com interface visual:</p>
-<pre><code class="language-bash">npm run test:ui
-</code></pre>
 <h2>❓ Em caso de dúvidas</h2>
 <ul>
 <li>
