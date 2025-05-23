@@ -112,17 +112,10 @@ class EmailServiceTest {
 ### Checklist de Qualidade para Testes Unitários
 - [x] Service testado isoladamente
 - [x] Mocks utilizados corretamente
-- [x] Verificações (`verify`) aplicadas
-- [x] Todos os fluxos de regras de negócio cobertos
 - [x] Nome dos métodos de teste descritivo
 - [x] Código de teste limpo e organizado
 
 ---
-
-### Boas Práticas Adicionais
-- Usar `@ExtendWith(MockitoExtension.class)` para simplificar mocks (opcional).
-- Utilizar `@DisplayName` para documentar melhor os testes.
-- Priorizar testes de **comportamento** além de apenas **estado**.
 
 ---
 
@@ -158,12 +151,10 @@ flowchart TD
 ---
 
 ## Observação Importante
-Para regras de negócio mais complexas, crie **um teste para cada cenário relevante**, assegurando cobertura ampla dos comportamentos possíveis.
+Para regras de negócio mais complexas, crie **um teste para cada cenário relevante**, assegurando cobertura ampla dos comportamentos possíveis. Caso exija dúvidas sobre a criação de cenários relavantes, consultar o PO.
 
 ---
 
 ## Em caso de dúvidas
 - Consulte exemplos de testes no repositório.
-- Fale com o time de arquitetura.
-
 ---
