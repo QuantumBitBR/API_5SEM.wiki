@@ -79,6 +79,16 @@ liquibase generateChangeLog
 * <a href="https://github.com/QuantumBitBR/API_5SEM_BACK/releases/tag/V2.0">Back-end</a>
 * <a href="https://github.com/QuantumBitBR/API_5SEM_ETL/releases/tag/V2.0">ETL</a>
 
+
+> Versão V3.0 | Data do deploy: 25/05/2025
+
+* <a href="https://github.com/QuantumBitBR/API_5SEM/blob/main/docs/data_warehouse/diagramas/V3.0.png">Diagrama Estrela</a>
+* <a href="https://github.com/QuantumBitBR/API_5SEM/blob/main/docs/data_warehouse/scripts/V3.0.sql">Script SQL</a>
+* <a href="https://github.com/QuantumBitBR/API_5SEM_FRONT/releases/tag/V3.0">Front-end</a>
+* <a href="https://github.com/QuantumBitBR/API_5SEM_BACK/releases/tag/V3.0">Back-end</a>
+* <a href="https://github.com/QuantumBitBR/API_5SEM_ETL/releases/tag/V3.0">ETL</a>
+
+
 ---
 
 #### Resultados
