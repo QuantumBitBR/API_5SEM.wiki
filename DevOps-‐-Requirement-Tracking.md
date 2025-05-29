@@ -27,8 +27,8 @@ No Jira, cada User Story está vinculada aos seus respectivos requisitos, e as t
 O Jira está integrado ao GitHub para conectar o código às tarefas:  
 - Branches e commits são nomeados com os IDs das tasks no Jira, garantindo rastreamento direto do código até o requisito original.
 
-### 5. Garantia de Rastreabilidade  
-Este processo assegura o acompanhamento desde o requisito até a entrega do código, facilitando a validação, auditoria e alinhamento com as expectativas do cliente e dos stakeholders.
+### 5. Garantia de Rastreabilidade e ciclicidade
+Este processo assegura o acompanhamento desde o requisito até a entrega do código, facilitando a validação, auditoria e alinhamento com as expectativas do cliente e dos stakeholders, além de ser cíclico, sendo possível realizar a aplicação do processo independentemente do tempo e expansão do projeto.
 
 ---
 
