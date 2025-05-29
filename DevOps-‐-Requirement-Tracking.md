@@ -10,20 +10,25 @@ Este documento tem como objetivo apresentar o processo de rastreabilidade de req
 ## 2. Rastreabilidade de Requisitos e Ferramentas
 
 ### 1. Levantamento e Priorização de Requisitos  
-O processo inicia pelo levantamento dos **Requisitos Funcionais e Não Funcionais**, que descrevem as necessidades detalhadas do sistema. Estes requisitos são validados e priorizados pelo Product Owner para garantir foco nas funcionalidades de maior valor.
+O processo inicia-se pelo levantamento dos **Requisitos Funcionais e Não Funcionais**, que descrevem as necessidades detalhadas do sistema. Estes requisitos são validados e priorizados pelo Product Owner para garantir foco nas funcionalidades de maior valor. Com o objetivo de tornar os requisitos mais precisos e efetivos para auxiliar o Product Owner e orientar a equipe de desenvolvimento, foi criado um documento separado detalhando melhor cada requisito discutido, os stakeholders que serão beneficiados com cada um e as justificativas para compreender de forma completa o escopo de cada requisito.
+
+Este documento é público e pode ser visualizado neste link:  
+[https://quantumbitbr.github.io/API_5SEM/#/](https://quantumbitbr.github.io/API_5SEM/#/)
 
 ### 2. Conversão de Requisitos em Itens de Backlog  
-Com os requisitos já elaborados, realiza-se a vinculação direta entre cada **Requisito** e sua respectiva **User Story**, que por sua vez se desdobra em **Tasks**. Essa estrutura mantém a rastreabilidade completa, permitindo o acompanhamento do desenvolvimento desde a necessidade inicial até a implementação da funcionalidade.
+Com os requisitos já elaborados, realiza-se a vinculação direta entre cada **Requisito** e sua respectiva **User Story**, que por sua vez se desdobra em **Tasks**. Essa estrutura mantém a rastreabilidade completa, permitindo o acompanhamento do desenvolvimento desde a necessidade inicial até a implementação da funcionalidade. Optamos por vincular os requisitos diretamente como Épicos no Jira para manter uma rastreabilidade mais clara e objetiva.
 
 ### 3. Gestão no Jira  
-No Jira, cada User Story está vinculada aos seus respectivos requisitos, e as tarefas (tasks) derivadas são relacionadas às User Stories correspondentes, garantindo rastreabilidade clara e organizada, observada a partir de cada requisito.
+Para gerenciar o processo de desenvolvimento, optamos por utilizar o Jira, pois essa ferramenta oferece recursos valiosos para acompanhar todo o processo, além de auxiliar com automatizações e integrações, como a conexão com o GitHub, por exemplo.
+
+No Jira, cada User Story está vinculada aos seus respectivos requisitos, e as tarefas (tasks) derivadas são relacionadas às User Stories correspondentes, garantindo rastreabilidade clara e organizada, observável a partir de cada requisito.
 
 ### 4. Integração com GitHub  
 O Jira está integrado ao GitHub para conectar o código às tarefas:  
 - Branches e commits são nomeados com os IDs das tasks no Jira, garantindo rastreamento direto do código até o requisito original.
 
 ### 5. Garantia de Rastreabilidade  
-Este processo assegura o acompanhamento desde o requisito até a entrega do código, facilitando a validação, auditoria e alinhamento com as expectativas do cliente e stakeholders.
+Este processo assegura o acompanhamento desde o requisito até a entrega do código, facilitando a validação, auditoria e alinhamento com as expectativas do cliente e dos stakeholders.
 
 ---
 
