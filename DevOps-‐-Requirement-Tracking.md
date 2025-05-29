@@ -16,12 +16,12 @@ Este documento é público e pode ser visualizado neste link:
 [https://quantumbitbr.github.io/API_5SEM/#/](https://quantumbitbr.github.io/API_5SEM/#/)
 
 ### 2. Conversão de Requisitos em Itens de Backlog  
-Com os requisitos já elaborados, realiza-se a vinculação direta entre cada **Requisito** e sua respectiva **User Story**, que por sua vez se desdobra em **Tasks**. Essa estrutura mantém a rastreabilidade completa, permitindo o acompanhamento do desenvolvimento desde a necessidade inicial até a implementação da funcionalidade. Optamos por vincular os requisitos diretamente como Épicos no Jira para manter uma rastreabilidade mais clara e objetiva.
+Com os requisitos já elaborados, realiza-se a vinculação direta entre cada **Requisito** e sua respectiva **User Story**, que por sua vez se desdobra em **Tasks**. Essa estrutura mantém a rastreabilidade completa, permitindo o acompanhamento do desenvolvimento desde a necessidade inicial até a implementação da funcionalidade.
 
 ### 3. Gestão no Jira  
 Para gerenciar o processo de desenvolvimento, optamos por utilizar o Jira, pois essa ferramenta oferece recursos valiosos para acompanhar todo o processo, além de auxiliar com automatizações e integrações, como a conexão com o GitHub, por exemplo.
 
-No Jira, cada User Story está vinculada aos seus respectivos requisitos, e as tarefas (tasks) derivadas são relacionadas às User Stories correspondentes, garantindo rastreabilidade clara e organizada, observável a partir de cada requisito.
+No Jira, cada User Story está vinculada aos seus respectivos requisitos, e as tarefas (tasks) derivadas são relacionadas às User Stories correspondentes, garantindo rastreabilidade clara e organizada, observável a partir de cada requisito. Optamos por vincular os requisitos diretamente como Épicos no Jira para manter uma rastreabilidade mais clara e objetiva.
 
 ### 4. Integração com GitHub  
 O Jira está integrado ao GitHub para conectar o código às tarefas:  
