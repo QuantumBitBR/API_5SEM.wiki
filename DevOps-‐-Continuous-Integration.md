@@ -13,31 +13,14 @@ Antes da automação do processo, algumas rotinas foram definidas em conjunto co
 
 Neste projeto, utilizamos o GitHub Actions como ferramenta de integração contínua. Para a configuração da automatização do CI foram criados arquivos YAML dentro do diretório `Workflows` na pasta `.github`. Neste arquivo foram definidos sete pipelines principais, cada um com um propósito específico:
 
-## 2.1 Jobs
+## 2.1 Distribuição dos Jobs
 Definição de cada tipo de job implementado.
 - Unidade – Executa os testes unitários.
 - Integração – Executa os testes de integração.
 - Deploy – Automatiza o envio do código para o ambiente de produção.
 - Build – Responsável por compilar o código.
 
-## 2.2 Distribuição dos Jobs
-- Repositório Frontend
-  - Build
-  - Testes de integração
-  - Deploy
-
-- Repositório Backend
-  - Build
-  - Testes de integração
-  - Testes unitários
-  - Deploy
-
-- Repositório ETL
-  - Testes de integração
-  - Testes unitários
-  - Deploy
-
-## 2.3. Regras dos workflows
+## 2.2. Regras dos workflows
 
 Os workflows foram configurados para seguir as seguintes regras:
 
