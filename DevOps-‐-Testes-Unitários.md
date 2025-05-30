@@ -5,6 +5,14 @@
 <h3>Conceito</h3>
 <p>Testes unitários garantem a validação isolada e segura da lógica de negócio das classes de Service.<br>
 Cada método de negócio relevante deve possuir cobertura adequada.</p>
+<h3>Papeis e Deveres nos testes unitáios</h3>
+<ul>
+<li>
+<p>Quem desenvolve o teste do service é o desenvolvedor da task</p>
+</li>
+<li>
+<p>Caso o teste quebre durante o CI, quem corrige o teste, independente do teste quebrado, é o desenvolvedor dono do PR.</p>
+</li>
 <h3>Relevância para o projeto</h3>
 <ul>
 <li>
