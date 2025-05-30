@@ -19,7 +19,7 @@ Este documento é público e pode ser visualizado neste link:
 Com os requisitos já elaborados, realiza-se a vinculação direta entre cada **Requisito** e sua respectiva **User Story**, que por sua vez se desdobra em **Tasks**. Essa estrutura mantém a rastreabilidade completa, permitindo o acompanhamento do desenvolvimento desde a necessidade inicial até a implementação da funcionalidade.
 
 ### 3. Gestão no Jira  
-Para gerenciar o processo de desenvolvimento, optamos por utilizar o Jira, pois essa ferramenta oferece recursos valiosos para acompanhar todo o processo, além de auxiliar com automatizações e integrações, como a conexão com o GitHub, por exemplo.
+Para gerenciar o processo de desenvolvimento, optamos pelo Jira devido a seus recursos exclusivos como workflows visualmente customizáveis, rastreabilidade bidirecional em tempo real entre diferentes níveis de planejamento (épicos, histórias e tarefas). A ferramenta oferece relatórios dinâmicos com visualizações inteligentes que evoluem conforme o projeto avança, além de quadros de acompanhamento que se adaptam automaticamente a diferentes contextos de trabalho, proporcionando controle preciso em todas as etapas do ciclo de desenvolvimento.
 
 No Jira, cada User Story está vinculada aos seus respectivos requisitos, e as tarefas (tasks) derivadas são relacionadas às User Stories correspondentes, garantindo rastreabilidade clara e organizada, observável a partir de cada requisito. Optamos por vincular os requisitos diretamente como Épicos no Jira para manter uma rastreabilidade mais clara e objetiva.
 
