@@ -3,7 +3,7 @@
 <!--StartFragment--><html><head></head><body><h1>DevOps - Testes Unitários</h1>
 <h2>Visão Geral</h2>
 <h3>Conceito</h3>
-<p>Testes unitários garantem a validação isolada e segura da lógica de negócio das classes de Service, utilizando práticas modernas de desenvolvimento orientado a testes (TDD/BDD).<br>
+<p>Testes unitários garantem a validação isolada e segura da lógica de negócio das classes de Service.<br>
 Cada método de negócio relevante deve possuir cobertura adequada.</p>
 <h3>Relevância para o projeto</h3>
 <ul>
