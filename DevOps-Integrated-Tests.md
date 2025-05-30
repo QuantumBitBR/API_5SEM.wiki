@@ -20,25 +20,42 @@ O teste de integração é um nível de teste de software que verifica a intera�
 
 ## Implementação
 
-### Stack de Testes Utilizada  
-- **JUnit 5** (`@Test`, `@BeforeEach`)  
-- **Mockito** (`@Mock`, `@InjectMocks`, `when`, `verify`)  
-- **AssertJ** ou asserções padrão do JUnit  
-- **Spring Boot Starter Test** como dependência principal  
+### Stack de Testes Utilizada
+O teste de integração  utiliza a seguinte stack:
+
+JUnit 5 (anotações @Test e suporte a testes Spring)
+
+Spring Boot Test (para configuração do contexto Spring)
+
+WebTestClient (para chamadas HTTP reativas)
+
+AssertJ (para assertions avançadas)
+
+Spring SQL Support (anotações @Sql para scripts de banco de dados)
 
 ### Dependências no `pom.xml`
-```xml
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-test</artifactId>
-    <scope>test</scope>
-</dependency>
+<dependencies>
+    <!-- Spring Boot Starter Test (inclui JUnit 5, AssertJ, Mockito, etc.) -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-test</artifactId>
+        <scope>test</scope>
+    </dependency>
 
-<dependency>
-    <groupId>org.mockito</groupId>
-    <artifactId>mockito-core</artifactId>
-    <scope>test</scope>
-</dependency>
+    <!-- WebFlux para WebTestClient -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-webflux</artifactId>
+        <scope>test</scope>
+    </dependency>
+
+    <!-- Banco de dados em memória para testes -->
+    <dependency>
+        <groupId>com.h2database</groupId>
+        <artifactId>h2</artifactId>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
 
 
 <html>
@@ -53,44 +70,65 @@ Assert | Verificar se o comportamento esperado ocorreu
 </body></html><!--EndFragment-->
 </body>
 </html>
-package com.quantum.stratify.services;
+package com.quantum.stratify.integracao;
 
-import org.junit.jupiter.api.BeforeEach;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.reactive.AutoConfigureWebTestClient;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.jdbc.Sql;
+import org.springframework.test.web.reactive.server.WebTestClient;
 
-import static org.mockito.Mockito.*;
-import static org.junit.jupiter.api.Assertions.*;
+import com.quantum.stratify.web.dtos.PercentualStatusUsuarioDTO;
+import com.quantum.stratify.web.dtos.TotalCardsDTO;
+@AutoConfigureWebTestClient
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@Sql(scripts = {"resources/sql/userStories/delete.sql", "resources/sql/userStories/insert.sql"}, executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
+@Sql(scripts = "resources/sql/userStories/delete.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
+class UserStoryIT {
 
-class EmailServiceTest {
+    @Autowired
+    WebTestClient testClient;
 
-    private JavaMailSender mailSender;
-    private EmailService emailService;
+     @Test
+    void getTotalCards_status200(){
+        TotalCardsDTO responseBody = testClient.get()
+                .uri("/userStory/total-cards")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(TotalCardsDTO.class)
+                .returnResult()
+                .getResponseBody();
 
-    @BeforeEach
-    void setUp() {
-        mailSender = mock(JavaMailSender.class);
-        emailService = new EmailService(mailSender);
+        org.assertj.core.api.Assertions.assertThat(responseBody).isNotNull();
+        if (responseBody != null) {
+            org.assertj.core.api.Assertions.assertThat(responseBody.quantidadeUserStories()).isEqualTo(1);
+        }
+
+
     }
 
     @Test
-    void deveEnviarEmailDeResetDeSenhaComSucesso() {
-        String destino = "usuario@teste.com";
-        String novaSenha = "Senha123@";
-        ArgumentCaptor<SimpleMailMessage> captor = ArgumentCaptor.forClass(SimpleMailMessage.class);
+    void getPercentualStatus_status200(){
+        List<PercentualStatusUsuarioDTO> responseBody = testClient.get()
+                .uri("/userStory/percentual-por-status")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBodyList(PercentualStatusUsuarioDTO.class)
+                .returnResult()
+                .getResponseBody();
 
-        emailService.enviarEmailSenhaResetada(destino, novaSenha);
-
-        verify(mailSender, times(1)).send(captor.capture());
-        SimpleMailMessage mensagemEnviada = captor.getValue();
-
-        assertEquals(destino, mensagemEnviada.getTo()[0]);
-        assertEquals("Reset de senha - Stratify", mensagemEnviada.getSubject());
-        assertTrue(mensagemEnviada.getText().contains(novaSenha));
+        org.assertj.core.api.Assertions.assertThat(responseBody).isNotNull();
+        if (responseBody != null) {
+            org.assertj.core.api.Assertions.assertThat(responseBody).hasSize(1);
+        }
     }
+
+    
 }
+
 
 
 Regras Gerais para Testes de Services
