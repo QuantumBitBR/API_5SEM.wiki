@@ -1,12 +1,12 @@
-# DevOps - Testes Unitários
+# DevOps - Testes de Integração
 
 ## Visão Geral
 
 ### Conceito  
-Testes unitários garantem a validação isolada e segura da lógica de negócio das classes de Service. Cada método de negócio relevante deve possuir cobertura adequada.
+O teste de integração é um nível de teste de software que verifica a interação entre diferentes módulos, componentes ou sistemas para garantir que eles funcionem corretamente quando combinados. Ele ocorre após os testes unitários (que avaliam partes individuais do código) e antes dos testes de sistema (que verificam o software como um todo).
 
-### Papéis e Deveres nos Testes Unitários  
-- O desenvolvedor da task é responsável por criar os testes unitários.
+### Papéis e Deveres nos Testes de Integração 
+- O desenvolvedor da task é responsável por criar os testes de integração.
 - Caso o teste quebre durante o CI, o responsável pela correção é o autor do Pull Request (PR).
 
 ### Relevância para o Projeto  
