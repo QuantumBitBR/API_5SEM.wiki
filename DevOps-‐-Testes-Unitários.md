@@ -143,11 +143,6 @@ class EmailServiceTest {
 </li>
 </ul>
 <hr>
-<h3>Checklist de Qualidade para Testes Unitários</h3>
-<ul>
-<li></li>
-</ul>
-<hr>
 <h2>Diagrama de Fluxo de um Teste Unitário</h2>
 <pre><code class="language-mermaid">flowchart TD
     A[Início do Teste Unitário] --&gt; B[Arrange: Configurações e Mocks]
