@@ -136,9 +136,6 @@ class EmailServiceTest {
 </ul>
 </li>
 <li>
-<p>Cobrir <strong>fluxos positivos</strong> (sucesso) e <strong>fluxos negativos</strong> (exceções).</p>
-</li>
-<li>
 <p>Evitar chamadas reais a banco de dados ou SMTP — apenas mocks.</p>
 </li>
 </ul>
