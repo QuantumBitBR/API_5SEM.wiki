@@ -70,6 +70,9 @@ Assert | Verificar se o comportamento esperado ocorreu
 </body></html><!--EndFragment-->
 </body>
 </html>
+
+
+
 package com.quantum.stratify.integracao;
 
 import java.util.List;
@@ -131,10 +134,19 @@ class UserStoryIT {
 
 
 
-Regras Gerais para Testes de Services
-Isolar dependências com @Mock.
+Regras Gerais para Testes de Integração
+Configuração do Ambiente de Teste
+@SpringBootTest deve ser usado para carregar o contexto completo da aplicação
 
-Não testar repositórios (JpaRepository) — isso é responsabilidade dos testes de integração.
+WebEnvironment.RANDOM_PORT para evitar conflitos de porta em execução paralela
+
+@Sql para gerenciamento do estado do banco de dados:
+
+java
+@Sql(scripts = {"cleanup.sql", "seed-data.sql"}, 
+     executionPhase = BEFORE_TEST_METHOD)
+@Sql(scripts = "cleanup.sql", 
+     executionPhase = AFTER_TEST_METHOD)
 
 Nome dos métodos de teste deve ser descritivo e padronizado (português ou inglês):
 
@@ -142,7 +154,7 @@ deveCalcularTempoMedioPorProjeto()
 
 shouldReturnProjectListByUserId()
 
-Evitar chamadas reais a banco de dados ou SMTP — use apenas mocks.
+
 
 
 flowchart TD
@@ -158,9 +170,9 @@ flowchart TD
 
 
 Exemplos de Implementação no Projeto
-EmailServiceTest
+UserStoryIT.java
 
-FatoEficienciaUserStoryServiceTest
 
-UsuarioServiceTest
+
+
 
