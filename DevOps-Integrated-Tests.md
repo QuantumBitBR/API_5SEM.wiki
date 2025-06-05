@@ -169,9 +169,8 @@ class UserStoryIT {
 
 <h2>Exemplos de Implementação no Projeto</h2>
 <ul>
-  <li><code>EmailServiceTest</code></li>
-  <li><code>FatoEficienciaUserStoryServiceTest</code></li>
-  <li><code>UsuarioServiceTest</code></li>
+  <li><code>JwtAuthenticationIT.java</code></li>
+  <li><code>UserStoryIT.java</code></li>
 </ul>
 
 <hr>
@@ -191,7 +190,7 @@ class UserStoryIT {
 
 <hr>
 
-<h1>Testes Unitários no Frontend com Vitest</h1>
+<h1>Testes de Integração no Frontend com Vitest</h1>
 
 <h2>🔍 Por que executar esses testes?</h2>
 <ul>
@@ -214,79 +213,100 @@ class UserStoryIT {
 │   └── StatusService.ts
 
 tests/
-└── services/
-    ├── AverageTimeService.spec.ts
-    └── StatusService.spec.ts</code></pre>
-
+└── Integration/
+       └── Services/
+            ├── LifeTimeIntegration.spec.ts
+            └── AverageTimeIntegration.spec.ts</code></pre>  
 <h2>🔪 Exemplos de Testes com Vitest</h2>
 
-<h3><code>AverageTimeService.spec.ts</code></h3>
+<h3><code>LifeTimeIntegration.spec.ts</code></h3>
 <pre><code class="language-ts">import { describe, it, expect, vi, beforeEach } from 'vitest'
-import AverageTimeService from '@/services/AverageTimeService'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import lifeTimeService from '@/services/lifeTimeService'
+import UserStoryService from '@/services/userStoryService'
 import { api } from '@/services/apiConfig'
 
 vi.mock('@/services/apiConfig', () => ({
-  api: { get: vi.fn() }
+  api: {
+    get: vi.fn()
+  }
 }))
 
-describe('AverageTimeService', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+describe('Integração: LifeTimeService + UserStoryService', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
-  it('deve buscar tempo médio com os parâmetros corretos', async () => {
-    (api.get as any).mockResolvedValue({ data: { tempoMedio: 4.5 } })
+  it('deve buscar tempo médio e total de cards corretamente', async () => {
+    // Mocks encadeados
+    ;(api.get as any)
+      .mockResolvedValueOnce({ data: { tempoMedio: 4.5 } }) // LifeTimeService
+      .mockResolvedValueOnce({ data: { total: 12 } }) // UserStoryService
 
-    const result = await AverageTimeService.getAverageTime(1, 2)
+    // Chamada para ambos os serviços
+    const tempo = await lifeTimeService.quantityPerProject(1, 2)
+    const total = await UserStoryService.getTotalCards(1, 2)
 
-    expect(api.get).toHaveBeenCalledWith('/fatoeficiencia/tempo-medio', {
+    // Verificações
+    expect(api.get).toHaveBeenNthCalledWith(1, '/fatoeficiencia/projeto', {
       params: { projetoId: 1, usuarioId: 2 }
     })
-    expect(result.tempoMedio).toBe(4.5)
-  })
-})</code></pre>
 
-<h3><code>StatusService.spec.ts</code></h3>
+    expect(api.get).toHaveBeenNthCalledWith(2, '/userStory/total-cards', {
+      params: { idProjeto: 1, idUsuario: 2 }
+    })
+
+    expect(tempo.tempoMedio).toBe(4.5)
+    expect(total.total).toBe(12)
+  })
+})
+
+<h3><code>AverageTimeIntegration.spec.ts</code></h3>
 <pre><code class="language-ts">import { describe, it, expect, vi, beforeEach } from 'vitest'
-import StatusService from '@/services/StatusService'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import AverageTimeService from '@/services/AverageTimeService'
+import UserStoryService from '@/services/userStoryService'
 import { api } from '@/services/apiConfig'
 
 vi.mock('@/services/apiConfig', () => ({
-  api: { get: vi.fn() }
+  api: {
+    get: vi.fn()
+  }
 }))
 
-describe('StatusService', () => {
-  beforeEach(() => { vi.clearAllMocks() })
-
-  it('deve buscar percentual por status com projeto e usuário', async () => {
-    const mockData = [{ nomeStatus: 'Em Andamento', percentual: 70 }]
-    ;(api.get as any).mockResolvedValue({ data: mockData })
-
-    const result = await StatusService.quantityPerStatus(10, 20)
-
-    expect(api.get).toHaveBeenCalledWith('/userStory/percentual-por-status', {
-      params: { projetoId: 10, usuarioId: 20 }
-    })
-    expect(result).toEqual(mockData)
+describe('Integração: AverageTimeService + UserStoryService', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
   })
-})</code></pre>
 
-<h2>⚖️ Como configurar o projeto para usar o Vitest</h2>
+  it('deve buscar tempo médio e total de cards e calcular eficiência', async () => {
+    // Simula resposta do tempo médio
+    ;(api.get as any)
+      .mockResolvedValueOnce({ data: { tempoMedio: 5 } }) // AverageTimeService
+      .mockResolvedValueOnce({ data: { total: 20 } }) // UserStoryService
 
-<h3>1. Instale as dependências:</h3>
-<pre><code class="language-bash">npm install -D vitest @vitest/ui</code></pre>
+    // Chamada para os dois serviços
+    const tempoMedio = await AverageTimeService.getAverageTime(1, 2)
+    const totalCards = await UserStoryService.getTotalCards(1, 2)
 
-<h3>2. Configure o <code>vite.config.ts</code>:</h3>
-<pre><code class="language-ts">import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
+    // Simulação de cálculo de eficiência (exemplo simples)
+    const eficiencia = totalCards.total / tempoMedio.tempoMedio
 
-export default defineConfig({
-  plugins: [vue()],
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    coverage: {
-      reporter: ['text', 'json', 'html']
-    }
-  }
+    // Verificações
+    expect(api.get).toHaveBeenNthCalledWith(1, '/fatoeficiencia/media-tempo', {
+      params: { projetoId: 1, usuarioId: 2 }
+    })
+
+    expect(api.get).toHaveBeenNthCalledWith(2, '/userStory/total-cards', {
+      params: { idProjeto: 1, idUsuario: 2 }
+    })
+
+    expect(tempoMedio.tempoMedio).toBe(5)
+    expect(totalCards.total).toBe(20)
+    expect(eficiencia).toBe(4)
+  })
+})
+
 })</code></pre>
 
 <h3>3. Adicione os scripts no <code>package.json</code>:</h3>
