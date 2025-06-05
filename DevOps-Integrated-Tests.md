@@ -5,7 +5,7 @@
 <h3>Conceito</h3>
 <p>O teste de integração é um nível de teste de software que verifica a interação entre diferentes módulos, componentes ou sistemas para garantir que eles funcionem corretamente quando combinados.<br> Ele ocorre após os testes unitários (que avaliam partes individuais do código) e antes dos testes de sistema (que verificam o software como um todo).</p>
 
-<h3>Papeis e Deveres nos testes unitários</h3>
+<h3>Papeis e Deveres nos testes de Integração</h3>
 <ul>
   <li>Quem desenvolve o teste do service é o desenvolvedor da task</li>
   <li>Caso o teste quebre durante o CI, quem corrige o teste, independente do teste quebrado, é o desenvolvedor dono do PR.</li>
@@ -261,7 +261,7 @@ describe('Integração: LifeTimeService + UserStoryService', () => {
   })
 })
 
-<h3><code>AverageTimeIntegration.spec.ts</code></h3>
+<h2><code>AverageTimeIntegration.spec.ts</code></h2>
 <pre><code class="language-ts">import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import AverageTimeService from '@/services/AverageTimeService'
