@@ -18,7 +18,7 @@ Este documento descreve o papel do **Quality Assurance (QA)** em um ambiente **D
     - **Relevância:** O QA é essencial para entregar software de alta qualidade de forma ágil e confiável.
 
 2. **Atividades no projeto**
-    - **Monitoramento e Feedback Contínuo:** Implementação de ferramentas de monitoramento para identificar falhas em produção e fornecer feedback rápido às equipes.
+    - **Monitoramento e Feedback Contínuo:** Implementação de ferramentas de monitoramento para identificar falhas em produção e fornecer feedback rápido às equipes, normalmente realizado durante a semana de sprint Review os pontos a serem acertados.
     - **Validação de Infraestrutura como Código (IaC):** Testes de scripts de provisionamento e configuração de infraestrutura, assegurando segurança, escalabilidade e resiliência.
     - **Garantia de Qualidade no Pipeline:** Validação dos processos de integração e entrega contínua (CI/CD), identificando gargalos e propondo melhorias.
     - **Segurança e Conformidade:** Execução de testes de segurança automatizados e garantia de conformidade com normas e regulamentações.
@@ -37,7 +37,7 @@ Este documento descreve o papel do **Quality Assurance (QA)** em um ambiente **D
     - Utilizamos o JUnit para a realização de testes unitários e o Postman para testes de integração, validando endpoints de maneira eficiente.
 
 3. **Monitoramento**
-    - Utilizamos uma planilha de BI integrada ao sistema de tasks Jira para consolidar dados de monitoramento.
+    - Utilizamos um dashboard de BI integrada ao sistema de tasks Jira, utilizando a ferramenta Zoho Analytics para consolidar dados de monitoramento.
 
 ---
 
