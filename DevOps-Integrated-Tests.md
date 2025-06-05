@@ -1,80 +1,66 @@
-# DevOps - Testes de Integração
+<h1>DevOps - Integration Tests</h1>
 
-## Visão Geral
+<h2>Visão Geral</h2>
 
-### Conceito  
-O teste de integração é um nível de teste de software que verifica a interação entre diferentes módulos, componentes ou sistemas para garantir que eles funcionem corretamente quando combinados. Ele ocorre após os testes unitários (que avaliam partes individuais do código) e antes dos testes de sistema (que verificam o software como um todo).
+<h3>Conceito</h3>
+<p>O teste de integração é um nível de teste de software que verifica a interação entre diferentes módulos, componentes ou sistemas para garantir que eles funcionem corretamente quando combinados.<br> Ele ocorre após os testes unitários (que avaliam partes individuais do código) e antes dos testes de sistema (que verificam o software como um todo).</p>
 
-### Papéis e Deveres nos Testes de Integração 
-- O desenvolvedor da task é responsável por criar os testes de integração
-- Caso o teste quebre durante o CI, o responsável pela correção é o autor do Pull Request (PR)
+<h3>Papeis e Deveres nos testes unitários</h3>
+<ul>
+  <li>Quem desenvolve o teste do service é o desenvolvedor da task</li>
+  <li>Caso o teste quebre durante o CI, quem corrige o teste, independente do teste quebrado, é o desenvolvedor dono do PR.</li>
+</ul>
 
-### Relevância para o Projeto  
-- Garante confiança nas alterações de código
-- Funciona como documentação viva da lógica implementada
-- Detecta precocemente erros e regressões
-- Facilita refatorações seguras
-- Reduz falhas em produção
+<h3>Relevância para o projeto</h3>
+<ul>
+  <li>Confiança nas alterações de código.</li>
+  <li>Documentação viva da lógica implementada.</li>
+  <li>Detecção precoce de erros e regressões.</li>
+  <li>Facilidade para refatorações seguras.</li>
+  <li>Redução de falhas em produção.</li>
+</ul>
 
----
+<hr>
 
-## Implementação
+<h2>Implementação</h2>
 
-### Stack de Testes Utilizada
-- JUnit 5 (anotações @Test e suporte a testes Spring)
-- Spring Boot Test (para configuração do contexto Spring)
-- WebTestClient (para chamadas HTTP reativas)
-- AssertJ (para assertions avançadas)
-- Spring SQL Support (anotações @Sql para scripts de banco de dados)
+<h3>Stack de Testes Utilizada</h3>
+<ul>
+  <li><strong>JUnit 5</strong> (<code>@Test</code> e suporte a testes Spring)</li>
+  <li><strong>Spring Boot Test</strong> (para configuração do contexto Spring)</li>
+  <li><strong>WebTestClient</strong> (para chamadas HTTP reativas)</li>
+  <li><strong>AssertJ</strong> (para assertions avançadas)</li>
+  <li><strong>Spring SQL Support</strong> (<code>@Sql</code> para scripts de banco de dados)</li>
+</ul>
 
-### Dependências no `pom.xml`
-```xml
-<dependencies>
-    <!-- Spring Boot Starter Test (inclui JUnit 5, AssertJ, Mockito, etc.) -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-test</artifactId>
-        <scope>test</scope>
-    </dependency>
+<h3>Dependências no <code>pom.xml</code></h3>
+<pre><code class="language-xml">&lt;dependencies&gt;
+    &lt;!-- Spring Boot Starter Test (inclui JUnit 5, AssertJ, Mockito, etc.) --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+        &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
 
-    <!-- WebFlux para WebTestClient -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-webflux</artifactId>
-        <scope>test</scope>
-    </dependency>
+    &lt;!-- WebFlux para WebTestClient --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-webflux&lt;/artifactId&gt;
+        &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
 
-    <!-- Banco de dados em memória para testes -->
-    <dependency>
-        <groupId>com.h2database</groupId>
-        <artifactId>h2</artifactId>
-        <scope>test</scope>
-    </dependency>
-</dependencies>
+    &lt;!-- Banco de dados em memória para testes --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;com.h2database&lt;/groupId&gt;
+        &lt;artifactId&gt;h2&lt;/artifactId&gt;
+        &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre>
 
+<hr>
 
-Fase | Ação
--- | --
-Arrange | Configurar mocks, entradas e expectativas
-Act | Executar o método a ser testado
-Assert | Verificar se o comportamento esperado ocorreu
-
-
-
-
-
-flowchart TD
-    A[Início do Teste Unitário] --> B[Arrange: Configurações e Mocks]
-    B --> C[Act: Execução do método testado]
-    C --> D[Assert: Verificação dos resultados]
-    D --> E{Resultado esperado?}
-    E -- Sim --> F[Teste passa ✅]
-    E -- Não --> G[Teste falha ❌]
-    F --> H[Fim do Teste]
-    G --> H
-
-
-package com.quantum.stratify.integracao;
+<h3>Exemplo Prático</h3>
+<pre><code class="language-java">package com.quantum.stratify.integracao;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -113,7 +99,7 @@ class UserStoryIT {
 
     @Test
     void getPercentualStatus_status200(){
-        List<PercentualStatusUsuarioDTO> responseBody = testClient.get()
+        List&lt;PercentualStatusUsuarioDTO&gt; responseBody = testClient.get()
                 .uri("/userStory/percentual-por-status")
                 .exchange()
                 .expectStatus().isOk()
@@ -126,99 +112,190 @@ class UserStoryIT {
             org.assertj.core.api.Assertions.assertThat(responseBody).hasSize(1);
         }
     }
-}
+}</code></pre>
 
-Regras Gerais para Testes de Integração
-Configuração do Ambiente de Teste
-@SpringBootTest deve ser usado para carregar o contexto completo da aplicação
+<hr>
 
-WebEnvironment.RANDOM_PORT para evitar conflitos de porta em execução paralela
-
-@Sql para gerenciamento do estado do banco de dados:
-
-@Sql(scripts = {"cleanup.sql", "seed-data.sql"}, 
+<h3>Regras Gerais para Testes de Integração</h3>
+<h4>Configuração do Ambiente de Teste</h4>
+<ul>
+  <li><code>@SpringBootTest</code> deve ser usado para carregar o contexto completo da aplicação</li>
+  <li><code>WebEnvironment.RANDOM_PORT</code> para evitar conflitos de porta em execução paralela</li>
+  <li><code>@Sql</code> para gerenciamento do estado do banco de dados:</li>
+</ul>
+<pre><code class="language-java">@Sql(scripts = {"cleanup.sql", "seed-data.sql"}, 
      executionPhase = BEFORE_TEST_METHOD)
 @Sql(scripts = "cleanup.sql", 
-     executionPhase = AFTER_TEST_METHOD)
+     executionPhase = AFTER_TEST_METHOD)</code></pre>
 
+<h4>Convenções</h4>
+<ul>
+  <li>Nome dos métodos de teste deve ser descritivo e padronizado (português ou inglês):
+    <ul>
+      <li><code>deveCalcularTempoMedioPorProjeto()</code></li>
+      <li><code>shouldReturnProjectListByUserId()</code></li>
+    </ul>
+  </li>
+</ul>
 
-Convenções
-Nome dos métodos de teste deve ser descritivo e padronizado (português ou inglês):
+<hr>
 
-deveCalcularTempoMedioPorProjeto()
+<h3>Regras Gerais para Testes de Services</h3>
+<ul>
+  <li>Isolar dependências usando <code>@Mock</code>.</li>
+  <li>Nome dos métodos de teste deve ser descritivo (em português ou inglês padronizado):
+    <ul>
+      <li><code>deveCalcularTempoMedioPorProjeto()</code></li>
+      <li><code>shouldReturnProjectListByUserId()</code></li>
+    </ul>
+  </li>
+  <li>Evitar chamadas reais a banco de dados ou SMTP — apenas mocks.</li>
+</ul>
 
-shouldReturnProjectListByUserId()
+<hr>
 
+<h2>Diagrama de Fluxo de um Teste Unitário</h2>
+<pre><code class="language-mermaid">flowchart TD
+    A[Início do Teste Unitário] --> B[Arrange: Configurações e Mocks]
+    B --> C[Act: Execução do método testado]
+    C --> D[Assert: Verificação dos resultados]
+    D --> E{Resultado esperado?}
+    E -- Sim --> F[Teste passa ✅]
+    E -- Não --> G[Teste falha ❌]
+    F --> H[Fim do Teste]
+    G --> H</code></pre>
 
+<hr>
 
-Testes Unitários no Frontend com Vitest
-🔍 Por que executar esses testes?
-As requisições aos serviços de backend sejam chamadas corretamente
+<h2>Exemplos de Implementação no Projeto</h2>
+<ul>
+  <li><code>EmailServiceTest</code></li>
+  <li><code>FatoEficienciaUserStoryServiceTest</code></li>
+  <li><code>UsuarioServiceTest</code></li>
+</ul>
 
-Os parâmetros enviados estão completos e no formato esperado
+<hr>
 
-A lógica de cada serviço esteja funcionando de forma isolada e previsível
+<h2>Benefícios para o Projeto</h2>
+<ul>
+  <li>Maior confiança em releases.</li>
+  <li>Documentação viva da lógica implementada.</li>
+  <li>Facilidade na manutenção e expansão do código.</li>
+  <li>Redução de falhas em produção.</li>
+</ul>
 
-Refatorar com segurança, sem medo de quebrar a integração frontend-backend
+<hr>
 
-🛠️ Tecnologias Utilizadas
-Vitest
+<h2>Observação Importante</h2>
+<p>Para regras de negócio mais complexas, crie <strong>um teste para cada cenário relevante</strong>, assegurando cobertura ampla dos comportamentos possíveis. Caso exija dúvidas sobre a criação de cenários relevantes, consultar o PO.</p>
 
-vi.mock()
+<hr>
 
-📁 Estrutura de Pastas Recomendadas
-src/
+<h1>Testes Unitários no Frontend com Vitest</h1>
+
+<h2>🔍 Por que executar esses testes?</h2>
+<ul>
+  <li>As requisições aos serviços de backend sejam chamadas corretamente</li>
+  <li>Os parâmetros enviados estão completos e no formato esperado</li>
+  <li>A lógica de cada serviço esteja funcionando de forma isolada e previsível</li>
+  <li>Refatorar com segurança, sem medo de quebrar a integração frontend-backend</li>
+</ul>
+
+<h2>🛠️ Tecnologias Utilizadas</h2>
+<ul>
+  <li>Vitest</li>
+  <li>vi.mock()</li>
+</ul>
+
+<h2>📁 Estrutura de Pastas Recomendadas</h2>
+<pre><code>src/
 ├── services/
 │   ├── AverageTimeService.ts
 │   └── StatusService.ts
 
 tests/
 └── services/
-          └──unit 
-              ├── AverageTimeIntegração.spec.ts
-              └── LifeTimeIntegracao.spec.ts
-🔪 Exemplos de Testes com Vitest:
+    ├── AverageTimeService.spec.ts
+    └── StatusService.spec.ts</code></pre>
 
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+<h2>🔪 Exemplos de Testes com Vitest</h2>
+
+<h3><code>AverageTimeService.spec.ts</code></h3>
+<pre><code class="language-ts">import { describe, it, expect, vi, beforeEach } from 'vitest'
 import AverageTimeService from '@/services/AverageTimeService'
-import UserStoryService from '@/services/userStoryService'
 import { api } from '@/services/apiConfig'
 
 vi.mock('@/services/apiConfig', () => ({
-  api: {
-    get: vi.fn()
-  }
+  api: { get: vi.fn() }
 }))
 
-describe('Integração: AverageTimeService + UserStoryService', () => {
-  beforeEach(() => {
-    vi.clearAllMocks()
-  })
+describe('AverageTimeService', () => {
+  beforeEach(() => { vi.clearAllMocks() })
 
-  it('deve buscar tempo médio e total de cards e calcular eficiência', async () => {
-    // Simula resposta do tempo médio
-    ;(api.get as any)
-      .mockResolvedValueOnce({ data: { tempoMedio: 5 } }) // AverageTimeService
-      .mockResolvedValueOnce({ data: { total: 20 } }) // UserStoryService
+  it('deve buscar tempo médio com os parâmetros corretos', async () => {
+    (api.get as any).mockResolvedValue({ data: { tempoMedio: 4.5 } })
 
-    // Chamada para os dois serviços
-    const tempoMedio = await AverageTimeService.getAverageTime(1, 2)
-    const totalCards = await UserStoryService.getTotalCards(1, 2)
+    const result = await AverageTimeService.getAverageTime(1, 2)
 
-    // Simulação de cálculo de eficiência (exemplo simples)
-    const eficiencia = totalCards.total / tempoMedio.tempoMedio
-
-    // Verificações
-    expect(api.get).toHaveBeenNthCalledWith(1, '/fatoeficiencia/media-tempo', {
+    expect(api.get).toHaveBeenCalledWith('/fatoeficiencia/tempo-medio', {
       params: { projetoId: 1, usuarioId: 2 }
     })
-
-    expect(api.get).toHaveBeenNthCalledWith(2, '/userStory/total-cards', {
-      params: { idProjeto: 1, idUsuario: 2 }
-    })
-
-    expect(tempoMedio.tempoMedio).toBe(5)
-    expect(totalCards.total).toBe(20)
-    expect(eficiencia).toBe(4)
+    expect(result.tempoMedio).toBe(4.5)
   })
-})
+})</code></pre>
+
+<h3><code>StatusService.spec.ts</code></h3>
+<pre><code class="language-ts">import { describe, it, expect, vi, beforeEach } from 'vitest'
+import StatusService from '@/services/StatusService'
+import { api } from '@/services/apiConfig'
+
+vi.mock('@/services/apiConfig', () => ({
+  api: { get: vi.fn() }
+}))
+
+describe('StatusService', () => {
+  beforeEach(() => { vi.clearAllMocks() })
+
+  it('deve buscar percentual por status com projeto e usuário', async () => {
+    const mockData = [{ nomeStatus: 'Em Andamento', percentual: 70 }]
+    ;(api.get as any).mockResolvedValue({ data: mockData })
+
+    const result = await StatusService.quantityPerStatus(10, 20)
+
+    expect(api.get).toHaveBeenCalledWith('/userStory/percentual-por-status', {
+      params: { projetoId: 10, usuarioId: 20 }
+    })
+    expect(result).toEqual(mockData)
+  })
+})</code></pre>
+
+<h2>⚖️ Como configurar o projeto para usar o Vitest</h2>
+
+<h3>1. Instale as dependências:</h3>
+<pre><code class="language-bash">npm install -D vitest @vitest/ui</code></pre>
+
+<h3>2. Configure o <code>vite.config.ts</code>:</h3>
+<pre><code class="language-ts">import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig({
+  plugins: [vue()],
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    coverage: {
+      reporter: ['text', 'json', 'html']
+    }
+  }
+})</code></pre>
+
+<h3>3. Adicione os scripts no <code>package.json</code>:</h3>
+<pre><code class="language-json">"scripts": {
+  "test": "vitest",
+  "test:ui": "vitest --ui"
+}</code></pre>
+
+<h3>4. Rode os testes:</h3>
+<pre><code class="language-bash">npm install -D vitest @vitest/ui @vitejs/plugin-vue
+npm install -D @vitest/coverage-v8
+npm run test</code></pre>
