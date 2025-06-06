@@ -31,32 +31,36 @@
   <li><strong>WebTestClient</strong> (para chamadas HTTP reativas)</li>
   <li><strong>AssertJ</strong> (para assertions avançadas)</li>
   <li><strong>Spring SQL Support</strong> (<code>@Sql</code> para scripts de banco de dados)</li>
+  <li><strong>H2 Database</strong> (Banco de dados temporário para testar a integração)</li>
 </ul>
 
-<h3>Dependências no <code>pom.xml</code></h3>
-<pre><code class="language-xml">&lt;dependencies&gt;
-    &lt;!-- Spring Boot Starter Test (inclui JUnit 5, AssertJ, Mockito, etc.) --&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-        &lt;scope&gt;test&lt;/scope&gt;
-    &lt;/dependency&gt;
+<h3>Dependências no pom.xml</h3>
 
-    &lt;!-- WebFlux para WebTestClient --&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-webflux&lt;/artifactId&gt;
-        &lt;scope&gt;test&lt;/scope&gt;
-    &lt;/dependency&gt;
+```
+<dependencies>
+    <!-- Spring Boot Starter Test (inclui JUnit 5, AssertJ, Mockito, etc.) -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-test</artifactId>
+        <scope>test</scope>
+    </dependency>
 
-    &lt;!-- Banco de dados em memória para testes --&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;com.h2database&lt;/groupId&gt;
-        &lt;artifactId&gt;h2&lt;/artifactId&gt;
-        &lt;scope&gt;test&lt;/scope&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;</code></pre>
+    <!-- WebFlux para WebTestClient -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-webflux</artifactId>
+        <scope>test</scope>
+    </dependency>
 
+    <!-- Banco de dados em memória para testes -->
+    <dependency>
+        <groupId>com.h2database</groupId>
+        <artifactId>h2</artifactId>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+
+```
 <hr>
 
 <h3>Exemplo Prático</h3>
