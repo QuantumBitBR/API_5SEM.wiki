@@ -146,7 +146,6 @@ class UserStoryIT {
 
 <h3>Regras Gerais para Testes de Services</h3>
 <ul>
-  <li>Isolar dependências usando <code>@Mock</code>.</li>
   <li>Nome dos métodos de teste deve ser descritivo (em português ou inglês padronizado):
     <ul>
       <li><code>deveCalcularTempoMedioPorProjeto()</code></li>
