@@ -158,7 +158,7 @@ class UserStoryIT {
 
 <hr>
 
-<h2>Diagrama de Fluxo de um Teste Unitário</h2>
+<h2>Diagrama de Fluxo de um Teste de Integração</h2>
 <pre><code class="language-mermaid">flowchart TD
     A[Início do Teste Unitário] --> B[Arrange: Configurações e Mocks]
     B --> C[Act: Execução do método testado]
