@@ -37,7 +37,7 @@ Este documento descreve o papel do **Quality Assurance (QA)** em um ambiente **D
     - Utilizamos o JUnit para a realização de testes unitários e o Postman para testes de integração, validando endpoints de maneira eficiente.
 
 3. **Monitoramento**
-    - Utilizamos um dashboard de BI integrada ao sistema de tasks Jira, utilizando a ferramenta Zoho Analytics para consolidar dados de monitoramento.
+    - Utilizamos um dashboard de BI integrada ao sistema de tasks Jira, utilizando a ferramenta Zoho Analytics para consolidar dados de monitoramento, este monitoramento deve ocorrer diariamente, pontuando os tópicos que forem distoantes da qualidade desejada, onde deverá ser realizado uma reunião semanal com equipe trazendo os dados e criando um plano de ação para resolução.
 
 ---
 
