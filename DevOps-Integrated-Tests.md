@@ -146,7 +146,7 @@ class UserStoryIT {
 
 <hr>
 
-<h3>Regras Gerais para Testes de Services</h3>
+<h3>Regras Gerais para Testes de Integração</h3>
 <ul>
   <li>Nome dos métodos de teste deve ser descritivo (em português ou inglês padronizado):
     <ul>
@@ -201,7 +201,8 @@ class UserStoryIT {
 <ul>
   <li>As requisições aos serviços de backend sejam chamadas corretamente</li>
   <li>Os parâmetros enviados estão completos e no formato esperado</li>
-  <li>A lógica de cada serviço esteja funcionando de forma isolada e previsível</li>
+  <li>A lógica de cada serviço esteja funcionando de forma isolada</li>
+  <li>A logica de integração deve ser mantida , utilizando de 2 ou mais serviços </li>
   <li>Refatorar com segurança, sem medo de quebrar a integração frontend-backend</li>
 </ul>
 
