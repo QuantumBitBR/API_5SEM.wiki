@@ -7,7 +7,7 @@
 
 <h3>Papeis e Deveres nos testes de Integração</h3>
 <ul>
-  <li>Quem desenvolve o teste do service é o desenvolvedor da task </li>
+  <li>Quem desenvolve o teste do service de maneira unitária é o desenvolvedor da task </li>
   <li>Após os testes de service estarem prontos, e necessário que um desenvolvedor com familiaridade com as regras de negocio,
   desenvolva testes que integrem 2 ou mais serviços diferentes para garantir o fluxo correto da aplicação  </li>                                                   
   <li>Caso o teste quebre durante o CI, quem corrige o teste, é o desenvolvedor dono do PR.</li>
