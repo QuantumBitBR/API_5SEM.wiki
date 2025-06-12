@@ -8,7 +8,7 @@
 <h3>Papeis e Deveres nos testes de Integração</h3>
 <ul>
   <li>Quem desenvolve o teste do service de maneira unitária é o desenvolvedor da task </li>
-  <li>Após os testes de service estarem prontos, e necessário que um desenvolvedor de senioridade mais elevada,  com familiaridade com as regras de negocio,verifique e definem os cenários críticos de negocio e a integração entre os serviços 
+  <li>Após os testes de service estarem prontos, e necessário que um desenvolvedor de senioridade mais elevada,  com familiaridade com as regras de negocio,verifique e defina os cenários críticos de negocio e a integração entre os serviços 
   desenvolva testes que integrem 2 ou mais serviços diferentes para garantir o fluxo correto da aplicação  </li>  
   <li> Validem  as integrações  fazem sentido para o fluxo real</li>
   <li> A cobertura está adequada para os cenários críticos </li>                                             
