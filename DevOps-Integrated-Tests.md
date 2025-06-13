@@ -5,11 +5,56 @@
 <h3>Conceito</h3>
 <p>O teste de integração é um nível de teste de software que verifica a interação entre diferentes módulos, componentes ou sistemas para garantir que eles funcionem corretamente quando combinados.<br> Ele ocorre após os testes unitários (que avaliam partes individuais do código) e antes dos testes de sistema (que verificam o software como um todo).</p>
 
-<h3>Papeis e Deveres nos testes de Integração</h3>
-<ul> <li>Quem desenvolve o teste do <strong>service</strong> de maneira unitária é o <strong>desenvolvedor responsável pela task</strong>.</li> <li>Durante o desenvolvimento dos testes de <strong>service</strong> unitários, é necessário que um <strong>desenvolvedor com senioridade mais elevada</strong>, comece a desenvolver os testes de integração devido a sua maior  familiaridade com as regras de negócio, nao necessita aguardar o final dos testes unitarios: <ul> <li>Verifique e defina os <strong>cenários críticos de negócio</strong>.</li> <li>Desenvolva testes que integrem <strong>dois ou mais serviços diferentes</strong>, para garantir o fluxo correto da aplicação.</li> </ul> 
-</li> <li> <strong>Validem as integrações</strong> de forma que façam sentido para o fluxo real da aplicação.</li> <li>Possuam <strong>cobertura adequada</strong> para os cenários críticos definidos.</li> </ul> </li>
- <li> O planejamento dos testes de integração deve acontecer ainda durante o desenvolvimento da funcionalidade, com apoio do dev sênior.</li>
- <li>Caso o teste quebre durante o processo de integração contínua (CI), o responsável pela correção é o <strong>desenvolvedor dono do Pull Request (PR)</strong>.</li> </ul>
+# Fluxo de Desenvolvimento de Testes de Integração
+
+Para o bom desenvolvimento voltado para para testes de Integração, devemos destacar uma pessoa do time para atuar como QA, pois ele será o responsável por desenvolver a dinâmica dos testes.
+Este documento descreve as atividades do profissional de QA (Quality Assurance) ao longo de uma sprint em equipes ágeis, com foco em integração contínua de qualidade no desenvolvimento.
+
+---
+
+##  Antes da Sprint (Planejamento e Preparação)
+
+### 1. Participa do planejamento da sprint (Sprint Planning)
+- Entende as histórias do backlog priorizadas.
+- Ajuda a definir critérios de aceitação claros com o Product Owner (PO).
+- Estima o esforço de testes em conjunto com os desenvolvedores.
+
+### 2. Prepara casos de teste antecipadamente
+- Cria casos de teste com base nas histórias e nos critérios de aceitação.
+- Inicia a elaboração de testes manuais e automatizados antes mesmo da implementação.
+
+---
+
+##  Durante a Sprint (Execução e Integração)
+
+### 3. Trabalha lado a lado com os desenvolvedores
+- Testa os incrementos à medida que são entregues (**teste contínuo**).
+- Participa de testes de integração e testes de API, se necessário.
+- Fornece feedback rápido — quanto mais cedo os problemas forem detectados, melhor.
+
+### 4. Automatiza testes (quando possível)
+- Integra testes automatizados ao pipeline de CI/CD.
+- Automatiza testes funcionais .
+
+### 5. Participa do Daily Scrum (reunião diária)
+- Reporta bugs encontrados, dúvidas sobre critérios, dependências e impedimentos.
+- Alinha com os desenvolvedores sobre funcionalidades prontas para teste.
+
+---
+
+##  Final da Sprint (Revisão e Retrospectiva)
+
+### 6. Garante que todas as histórias tenham passado pelos testes antes da Review
+- Valida os critérios de aceitação.
+- Confirma se a **Definition of Done (DoD)** foi atendida.
+
+### 7. Participa da Sprint Review (Revisão)
+- Pode demonstrar funcionalidades testadas.
+- Aponta possíveis limitações ou áreas que requerem atenção futura.
+
+### 8. Participa da Retrospectiva
+- Colabora para melhorar o processo de testes e integração com o time.
+- Apresenta sugestões sobre qualidade, automação, ambiente e comunicação.
 
 <h3>Relevância para o projeto</h3>
 <ul>
