@@ -6,8 +6,10 @@
 <p>O teste de integração é um nível de teste de software que verifica a interação entre diferentes módulos, componentes ou sistemas para garantir que eles funcionem corretamente quando combinados.<br> Ele ocorre após os testes unitários (que avaliam partes individuais do código) e antes dos testes de sistema (que verificam o software como um todo).</p>
 
 <h3>Papeis e Deveres nos testes de Integração</h3>
-<ul> <li>Quem desenvolve o teste do <strong>service</strong> de maneira unitária é o <strong>desenvolvedor responsável pela task</strong>.</li> <li>Após os testes de <strong>service</strong> estarem prontos, é necessário que um <strong>desenvolvedor com senioridade mais elevada</strong> e com familiaridade com as regras de negócio: <ul> <li>Verifique e defina os <strong>cenários críticos de negócio</strong>.</li> <li>Desenvolva testes que integrem <strong>dois ou mais serviços diferentes</strong>, para garantir o fluxo correto da aplicação.</li> </ul> 
-</li> <li> <strong>Validem as integrações</strong> de forma que façam sentido para o fluxo real da aplicação.</li> <li>Possuam <strong>cobertura adequada</strong> para os cenários críticos definidos.</li> </ul> </li> <li>Caso o teste quebre durante o processo de integração contínua (CI), o responsável pela correção é o <strong>desenvolvedor dono do Pull Request (PR)</strong>.</li> </ul>
+<ul> <li>Quem desenvolve o teste do <strong>service</strong> de maneira unitária é o <strong>desenvolvedor responsável pela task</strong>.</li> <li>Durante o desenvolvimento dos testes de <strong>service</strong> unitários, é necessário que um <strong>desenvolvedor com senioridade mais elevada</strong>, comece a desenvolver os testes de integração devido a sua maior  familiaridade com as regras de negócio: <ul> <li>Verifique e defina os <strong>cenários críticos de negócio</strong>.</li> <li>Desenvolva testes que integrem <strong>dois ou mais serviços diferentes</strong>, para garantir o fluxo correto da aplicação.</li> </ul> 
+</li> <li> <strong>Validem as integrações</strong> de forma que façam sentido para o fluxo real da aplicação.</li> <li>Possuam <strong>cobertura adequada</strong> para os cenários críticos definidos.</li> </ul> </li>
+ <li> O planejamento dos testes de integração deve acontecer ainda durante o desenvolvimento da funcionalidade, com apoio do dev sênior.</li>
+ <li>Caso o teste quebre durante o processo de integração contínua (CI), o responsável pela correção é o <strong>desenvolvedor dono do Pull Request (PR)</strong>.</li> </ul>
 
 <h3>Relevância para o projeto</h3>
 <ul>
