@@ -215,7 +215,6 @@ class UserStoryIT {
             <li>Ou em inglês: <code>shouldReturnAverageTimePerProject()</code></li>
         </ul>
     </li>
-    <li>Não misture mocks com testes de integração com banco de dados real.</li>
     <li>Deixe os testes independentes entre si.</li>
 </ul>
 
