@@ -194,9 +194,9 @@ class UserStoryIT {
     }
 }</code></pre>
 
-<h2>📐 Regras Gerais para Testes de Integração</h2>
+<h2> Regras Gerais para Testes de Integração</h2>
 
-<h3>🔧 Configuração do Ambiente</h3>
+<h3> Configuração do Ambiente</h3>
 <ul>
     <li><code>@SpringBootTest</code>: carrega o contexto completo da aplicação.</li>
     <li><code>webEnvironment = RANDOM_PORT</code>: evita conflito de portas entre testes paralelos.</li>
