@@ -67,71 +67,104 @@ Este documento descreve as atividades do profissional de QA (Quality Assurance) 
 
 <hr>
 
-<h2>Implementação</h2>
 
-<h3>Stack de Testes Utilizada</h3>
+<h1>Implementação de Testes de Integração</h1>
+
+<h2> Stack de Testes Utilizada</h2>
 <ul>
-  <li><strong>JUnit 5</strong> (<code>@Test</code> e suporte a testes Spring)</li>
-  <li><strong>Spring Boot Test</strong> (para configuração do contexto Spring)</li>
-  <li><strong>WebTestClient</strong> (para chamadas HTTP reativas)</li>
-  <li><strong>AssertJ</strong> (para assertions avançadas)</li>
-  <li><strong>Spring SQL Support</strong> (<code>@Sql</code> para scripts de banco de dados)</li>
-  <li><strong>H2 Database</strong> (Banco de dados temporário para testar a integração)</li>
+    <li>JUnit 5 (<code>@Test</code>, integração com Spring)</li>
+    <li>Spring Boot Test (carregamento do contexto completo da aplicação)</li>
+    <li>WebTestClient (para chamadas HTTP reativas)</li>
+    <li>AssertJ (para assertions fluentes)</li>
+    <li>Spring SQL Support (<code>@Sql</code> para scripts de inserção e limpeza)</li>
+    <li>Testcontainers (PostgreSQL) (banco de dados isolado e real para testes de integração)</li>
 </ul>
 
-<h3>Dependências no pom.xml</h3>
+<h2> Dependências no pom.xml</h2>
+<div class="dependency-block">
+<pre><code class="language-xml">&lt;dependencies&gt;
+    &lt;!-- Starter de testes do Spring Boot (JUnit, AssertJ, Mockito etc.) --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+        &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
 
-```
-<dependencies>
-    <!-- Spring Boot Starter Test (inclui JUnit 5, AssertJ, Mockito, etc.) -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-test</artifactId>
-        <scope>test</scope>
-    </dependency>
+    &lt;!-- WebFlux (necessário para o WebTestClient) --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-webflux&lt;/artifactId&gt;
+        &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
 
-    <!-- WebFlux para WebTestClient -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-webflux</artifactId>
-        <scope>test</scope>
-    </dependency>
+    &lt;!-- Testcontainers: PostgreSQL + JUnit 5 --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.testcontainers&lt;/groupId&gt;
+        &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+        &lt;version&gt;1.19.7&lt;/version&gt;
+        &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.testcontainers&lt;/groupId&gt;
+        &lt;artifactId&gt;postgresql&lt;/artifactId&gt;
+        &lt;version&gt;1.19.7&lt;/version&gt;
+        &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre>
+</div>
 
-    <!-- Banco de dados em memória para testes -->
-    <dependency>
-        <groupId>com.h2database</groupId>
-        <artifactId>h2</artifactId>
-        <scope>test</scope>
-    </dependency>
-</dependencies>
-
-```
-<hr>
-
-<h3>Exemplo Prático</h3>
+<h2> Exemplo Prático com Testcontainers</h2>
 <pre><code class="language-java">package com.quantum.stratify.integracao;
 
-import java.util.List;
+import com.quantum.stratify.web.dtos.PercentualStatusUsuarioDTO;
+import com.quantum.stratify.web.dtos.TotalCardsDTO;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.reactive.AutoConfigureWebTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.web.reactive.server.WebTestClient;
-import com.quantum.stratify.web.dtos.PercentualStatusUsuarioDTO;
-import com.quantum.stratify.web.dtos.TotalCardsDTO;
+import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
 
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@Testcontainers
 @AutoConfigureWebTestClient
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@Sql(scripts = {"resources/sql/userStories/delete.sql", "resources/sql/userStories/insert.sql"}, executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
-@Sql(scripts = "resources/sql/userStories/delete.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
+@Sql(scripts = {
+    "classpath:sql/userStories/delete.sql",
+    "classpath:sql/userStories/insert.sql"
+}, executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
+@Sql(scripts = "classpath:sql/userStories/delete.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
 class UserStoryIT {
+
+    @Container
+    static PostgreSQLContainer&lt;?&gt; postgresContainer = new PostgreSQLContainer&lt;&gt;("postgres:15")
+            .withDatabaseName("testdb")
+            .withUsername("test")
+            .withPassword("test");
+
+    @DynamicPropertySource
+    static void configureProperties(DynamicPropertyRegistry registry) {
+        registry.add("spring.datasource.url", postgresContainer::getJdbcUrl);
+        registry.add("spring.datasource.username", postgresContainer::getUsername);
+        registry.add("spring.datasource.password", postgresContainer::getPassword);
+        registry.add("spring.datasource.driver-class-name", postgresContainer::getDriverClassName);
+        registry.add("spring.liquibase.enabled", () -&gt; true);
+        registry.add("spring.liquibase.change-log", () -&gt; "classpath:db/changelog/changelog-master.xml");
+    }
 
     @Autowired
     WebTestClient testClient;
 
     @Test
-    void getTotalCards_status200(){
+    void deveRetornarTotalCards_status200() {
         TotalCardsDTO responseBody = testClient.get()
                 .uri("/userStory/total-cards")
                 .exchange()
@@ -140,14 +173,14 @@ class UserStoryIT {
                 .returnResult()
                 .getResponseBody();
 
-        org.assertj.core.api.Assertions.assertThat(responseBody).isNotNull();
+        assertThat(responseBody).isNotNull();
         if (responseBody != null) {
-            org.assertj.core.api.Assertions.assertThat(responseBody.quantidadeUserStories()).isEqualTo(1);
+            assertThat(responseBody.quantidadeUserStories()).isEqualTo(1);
         }
     }
 
     @Test
-    void getPercentualStatus_status200(){
+    void deveRetornarPercentualPorStatus_status200() {
         List&lt;PercentualStatusUsuarioDTO&gt; responseBody = testClient.get()
                 .uri("/userStory/percentual-por-status")
                 .exchange()
@@ -156,50 +189,38 @@ class UserStoryIT {
                 .returnResult()
                 .getResponseBody();
 
-        org.assertj.core.api.Assertions.assertThat(responseBody).isNotNull();
-        if (responseBody != null) {
-            org.assertj.core.api.Assertions.assertThat(responseBody).hasSize(1);
-        }
+        assertThat(responseBody).isNotNull();
+        assertThat(responseBody).hasSize(1);
     }
 }</code></pre>
 
-<hr>
+<h2>📐 Regras Gerais para Testes de Integração</h2>
 
-<h3>Regras Gerais para Testes de Integração</h3>
-<h4>Configuração do Ambiente de Teste</h4>
+<h3>🔧 Configuração do Ambiente</h3>
 <ul>
-  <li><code>@SpringBootTest</code> deve ser usado para carregar o contexto completo da aplicação</li>
-  <li><code>WebEnvironment.RANDOM_PORT</code> para evitar conflitos de porta em execução paralela</li>
-  <li><code>@Sql</code> para gerenciamento do estado do banco de dados:</li>
-</ul>
-<pre><code class="language-java">@Sql(scripts = {"cleanup.sql", "seed-data.sql"}, 
-     executionPhase = BEFORE_TEST_METHOD)
-@Sql(scripts = "cleanup.sql", 
-     executionPhase = AFTER_TEST_METHOD)</code></pre>
-
-<h4>Convenções</h4>
-<ul>
-  <li>Nome dos métodos de teste deve ser descritivo e padronizado (português ou inglês):
-    <ul>
-      <li><code>deveCalcularTempoMedioPorProjeto()</code></li>
-      <li><code>shouldReturnProjectListByUserId()</code></li>
-    </ul>
-  </li>
+    <li><code>@SpringBootTest</code>: carrega o contexto completo da aplicação.</li>
+    <li><code>webEnvironment = RANDOM_PORT</code>: evita conflito de portas entre testes paralelos.</li>
+    <li><code>@Testcontainers</code> e <code>@Container</code>: inicializa PostgreSQL real isolado.</li>
+    <li><code>@Sql</code>: prepara o estado do banco (inserção e limpeza de dados).</li>
 </ul>
 
-<hr>
+<pre><code class="language-java">@Sql(scripts = {"cleanup.sql", "insert.sql"}, executionPhase = BEFORE_TEST_METHOD)
+@Sql(scripts = "cleanup.sql", executionPhase = AFTER_TEST_METHOD)</code></pre>
 
-<h3>Regras Gerais para Testes de Integração</h3>
+<h3> Convenções</h3>
 <ul>
-  <li>Nome dos métodos de teste deve ser descritivo (em português ou inglês padronizado):
-    <ul>
-      <li><code>deveCalcularTempoMedioPorProjeto()</code></li>
-      <li><code>shouldReturnProjectListByUserId()</code></li>
-    </ul>
-  </li>
-  <li>Evitar chamadas reais a banco de dados ou SMTP — apenas mocks.</li>
+    <li>Use nomes de métodos de teste descritivos e padronizados:
+        <ul>
+            <li>Em português: <code>deveRetornarTempoMedioDoProjeto()</code></li>
+            <li>Ou em inglês: <code>shouldReturnAverageTimePerProject()</code></li>
+        </ul>
+    </li>
+    <li>Não misture mocks com testes de integração com banco de dados real.</li>
+    <li>Deixe os testes independentes entre si.</li>
 </ul>
 
+</body>
+</html>
 <hr>
 
 <h2>Diagrama de Fluxo de um Teste de Integração</h2>
