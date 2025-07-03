@@ -31,6 +31,7 @@ Este documento descreve as atividades do profissional de QA (Quality Assurance) 
 - Testa os incrementos à medida que são entregues (**teste contínuo**).
 - Participa de testes de integração e testes de API, se necessário.
 - Fornece feedback rápido — quanto mais cedo os problemas forem detectados, melhor.
+- É importante ressaltar, que caso os testes unitários não forem entregues por quaisquer motivos , a sprint deve ser cancelada.
 
 ### 4. Automatiza testes (quando possível)
 - Integra testes automatizados ao pipeline de CI/CD.
